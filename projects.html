@@ -2,324 +2,235 @@
 <html lang="en">
 
 <head>
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEJFXET6VL"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-NEJFXET6VL');
-</script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NEJFXET6VL"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-NEJFXET6VL');
+    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daniel DeMumbrum - Projects</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Custom CSS for ASU colors -->
-    <style>
-        :root {
-            --asu-maroon: #8C1D40;
-            --asu-gold: #FFC627;
-        }
-
-        .navbar {
-            background-color: var(--asu-gold) !important;
-        }
-
-        .navbar-nav .nav-link {
-            color: var(--asu-maroon) !important;
-            font-weight: 500;
-        }
-
-        .navbar-nav .nav-link.active {
-            background-color: var(--asu-maroon) !important;
-            color: white !important;
-            border-radius: 5px;
-        }
-
-        .navbar-nav .nav-link:hover {
-            background-color: var(--asu-maroon) !important;
-            color: white !important;
-            border-radius: 5px;
-        }
-
-        h1 {
-            color: #333;
-            border-bottom: 2px solid #ccc;
-            padding-bottom: 10px;
-        }
-
-        h2 {
-            color: var(--asu-maroon);
-            border-bottom: 2px solid var(--asu-maroon);
-            padding-bottom: 5px;
-            margin-top: 30px;
-        }
-
-        .project-card {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 25px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            transition: box-shadow 0.3s ease;
-        }
-
-        .project-card:hover {
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-        }
-
-        .project-title {
-            color: var(--asu-maroon);
-            font-size: 1.5rem;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
-        .project-tech {
-            padding: 5px 10px;
-            border-radius: 4px;
-            display: inline-block;
-            margin-right: 8px;
-            margin-bottom: 8px;
-            font-size: 0.9rem;
-            color: #555;
-        }
-
-        .project-link {
-            color: var(--asu-maroon);
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        .project-link:hover {
-            color: var(--asu-gold);
-            text-decoration: underline;
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-    <!-- Navigation Bar -->
-    <nav class="navbar navbar-expand-lg">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="#" style="color: var(--asu-maroon); font-weight: bold;">DD</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <div class="navbar-nav">
-                    <a class="nav-link" href="index.html">Resume</a>
-                    <a class="nav-link active" aria-current="page" href="projects.html">Projects</a>
-                    <a class="nav-link" href="media.html">Media</a>
-                </div>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="aqua-shell">
+        <header class="aqua-global-header">
+            <div class="aqua-menubar">
+                <a class="aqua-brand" href="index.html">
+                    <span class="aqua-orb-logo" aria-hidden="true">DD</span>
+                    <span class="aqua-brand-text">
+                        <span class="aqua-brand-name">Daniel DeMumbrum</span>
+                        <span class="aqua-brand-sub">IT Portfolio &amp; Tools</span>
+                    </span>
+                </a>
+
+                <button class="aqua-btn aqua-btn--sm aqua-menu-toggle" type="button"
+                    data-menu-toggle aria-expanded="false" aria-controls="site-nav">
+                    Menu
+                </button>
+
+                <nav class="aqua-nav-wrap" id="site-nav" aria-label="Primary navigation" data-nav-wrap>
+                    <ul class="aqua-tabs">
+                        <li><a class="aqua-tab-link" href="index.html">Resume</a></li>
+                        <li><a class="aqua-tab-link active" aria-current="page" href="projects.html">Projects</a></li>
+                        <li><a class="aqua-tab-link" href="media.html">Media</a></li>
+                        <li><a class="aqua-tab-link" href="total.html">Total</a></li>
+                    </ul>
+                </nav>
             </div>
+        </header>
+
+        <div class="aqua-window">
+            <div class="aqua-titlebar">
+                <div class="aqua-traffic-lights" aria-hidden="true">
+                    <span class="aqua-dot aqua-dot--red"></span>
+                    <span class="aqua-dot aqua-dot--yellow"></span>
+                    <span class="aqua-dot aqua-dot--green"></span>
+                </div>
+                <span class="aqua-titlebar-text">My Projects — Portfolio Showcase</span>
+            </div>
+
+            <div class="aqua-hero">
+                <h1>My Projects</h1>
+                <p class="aqua-hero-subtitle">A showcase of my technical work and learning experiences</p>
+            </div>
+
+            <main class="aqua-content" id="main-content">
+                <section class="aqua-section" id="skills-applied">
+                    <h2>Skills Demonstrated Through Projects</h2>
+                    <div class="aqua-panel">
+                        <div class="aqua-grid-2">
+                            <ul class="mb-0">
+                                <li><strong>Full Stack Development:</strong> Engineered web applications using Python (Flask), MySQL, and HTML/CSS.</li>
+                                <li><strong>System Administration:</strong> Configured Active Directory, Domain Controllers, and Group Policies (GPO) in a Proxmox environment.</li>
+                                <li><strong>Database Management:</strong> Integrated MySQL databases for user authentication and transaction tracking.</li>
+                                <li><strong>Frontend Design:</strong> Created responsive, user-friendly interfaces using Bootstrap and modern Web Design principles.</li>
+                            </ul>
+                            <ul class="mb-0">
+                                <li><strong>OS Deployment &amp; Compliance:</strong> Managed cross-platform upgrades (Windows/Ubuntu) to bring devices into compliance with security policies.</li>
+                                <li><strong>Cloud Infrastructure &amp; Deployment:</strong> Deployed a full-stack application to an AWS EC2 instance, configuring Linux environments, and security groups.</li>
+                                <li><strong>IT Asset Management:</strong> Executed high-volume inventory audits (1500+ devices) using inventory management to ensure data accuracy.</li>
+                                <li><strong>Version Control:</strong> Utilized Git and GitHub for source code management and project documentation.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="aqua-section" id="projects">
+                    <h2>Technical Projects</h2>
+
+                    <!-- Project 1 -->
+                    <article class="aqua-card">
+                        <div class="aqua-card-header">
+                            <h3 class="aqua-card-title">Inventory Audit</h3>
+                            <span class="aqua-card-meta">Summer 2023, 2024, &amp; 2025</span>
+                        </div>
+                        <div class="aqua-card-body">
+                            <p class="aqua-meta-bar"><strong>Role:</strong> Lead Auditor</p>
+                            <p>Executed a comprehensive IT inventory audit of 1500+ devices (Computers, Servers, Monitors, Printers, and Other High Expense Equipment) using Airtable for tracking and validation, improving device location and ownership data accuracy for audit and security compliance.</p>
+                            <div class="aqua-tags">
+                                <span class="aqua-tag">Airtable Database</span>
+                                <span class="aqua-tag">Inventory Management</span>
+                                <span class="aqua-tag">Data Accuracy &amp; Integrity</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="aqua-card">
+                        <div class="aqua-card-header">
+                            <h3 class="aqua-card-title">Windows 10/ Ubuntu System Upgrades</h3>
+                            <span class="aqua-card-meta">2022–Present</span>
+                        </div>
+                        <div class="aqua-card-body">
+                            <p class="aqua-meta-bar"><strong>Role:</strong> Lead Deployment Technician</p>
+                            <p>Led the OS compliance project for department, successfully upgrading 100+ devices from end-of-life OS (Windows 10/Ubuntu 20) to compliant versions, reducing security risk and bringing computers within compliamce of ASU's policies.</p>
+                            <div class="aqua-tags">
+                                <span class="aqua-tag">Windows</span>
+                                <span class="aqua-tag">Ubuntu</span>
+                                <span class="aqua-tag">OS Upgrade &amp; Deployment</span>
+                                <span class="aqua-tag">System Compliance &amp; Security</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="aqua-card">
+                        <div class="aqua-card-header">
+                            <h3 class="aqua-card-title">Windows Server Homelab</h3>
+                            <span class="aqua-card-meta">2025</span>
+                        </div>
+                        <div class="aqua-card-body">
+                            <p class="aqua-meta-bar"><strong>Role:</strong> Student Learner</p>
+                            <p>Set up a complete Active Directory environment in a virtual lab, including domain controllers, group policies, and user management. I used concepts and principles I have learned from my Information Technology classes and from work experience to showcase my knowledge in operating systems and Active Directory administration.</p>
+                            <div class="aqua-tags">
+                                <span class="aqua-tag">Proxmox</span>
+                                <span class="aqua-tag">Windows Server</span>
+                                <span class="aqua-tag">System Administration</span>
+                                <span class="aqua-tag">System Design</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 4 -->
+                    <article class="aqua-card">
+                        <div class="aqua-card-header">
+                            <h3 class="aqua-card-title">Personal Portfolio Website</h3>
+                            <span class="aqua-card-meta">2024</span>
+                        </div>
+                        <div class="aqua-card-body">
+                            <p class="aqua-meta-bar"><strong>Role:</strong> Developer</p>
+                            <p>Created a responsive portfolio website using HTML, CSS, and Bootstrap to showcase my technical skills and resume. Implemented modern web design principles learned through coursework, This includes using bootstrap to handle the frontend and github for version control </p>
+                            <div class="aqua-tags">
+                                <span class="aqua-tag">HTML/CSS</span>
+                                <span class="aqua-tag">Bootstrap</span>
+                                <span class="aqua-tag">GitHub</span>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="aqua-section" id="academic-projects">
+                    <h2>Academic Projects</h2>
+
+                    <article class="aqua-card">
+                        <div class="aqua-card-header">
+                            <h3 class="aqua-card-title">IFT Capstone Project</h3>
+                            <span class="aqua-card-meta">Fall 2025</span>
+                        </div>
+                        <div class="aqua-card-body">
+                            <p class="aqua-meta-bar"><strong>Course:</strong> Information Technology Capstone</p>
+
+                            <div class="aqua-carousel" data-carousel tabindex="0" aria-roledescription="carousel" aria-label="IFT Capstone screenshots">
+                                <div class="aqua-carousel-viewport">
+                                    <div class="aqua-carousel-slide active">
+                                        <img src="project_pictures/SS1.png" alt="DOT Platform Login Screen">
+                                    </div>
+                                    <div class="aqua-carousel-slide">
+                                        <img src="project_pictures/SS2.png" alt="User Dashboard with Stock Overview">
+                                    </div>
+                                    <div class="aqua-carousel-slide">
+                                        <img src="project_pictures/SS3.png" alt="Buy and Sell Stocks Interface">
+                                    </div>
+                                    <div class="aqua-carousel-slide">
+                                        <img src="project_pictures/SS4.png" alt="Order History Log">
+                                    </div>
+                                    <div class="aqua-carousel-slide">
+                                        <img src="project_pictures/SS5.png" alt="Admin Market Schedule and Edit Stock">
+                                    </div>
+                                    <div class="aqua-carousel-slide">
+                                        <img src="project_pictures/SS6.png" alt="MySQL Database Backend">
+                                    </div>
+                                </div>
+                                <div class="aqua-carousel-bar">
+                                    <button type="button" class="aqua-btn aqua-btn--sm" data-carousel-prev aria-label="Previous slide">&lsaquo; Prev</button>
+                                    <div class="aqua-carousel-dots" role="group" aria-label="Slide controls">
+                                        <button type="button" class="aqua-carousel-dot active" aria-label="Slide 1" aria-current="true"></button>
+                                        <button type="button" class="aqua-carousel-dot" aria-label="Slide 2"></button>
+                                        <button type="button" class="aqua-carousel-dot" aria-label="Slide 3"></button>
+                                        <button type="button" class="aqua-carousel-dot" aria-label="Slide 4"></button>
+                                        <button type="button" class="aqua-carousel-dot" aria-label="Slide 5"></button>
+                                        <button type="button" class="aqua-carousel-dot" aria-label="Slide 6"></button>
+                                    </div>
+                                    <button type="button" class="aqua-btn aqua-btn--sm" data-carousel-next aria-label="Next slide">Next &rsaquo;</button>
+                                </div>
+                            </div>
+                            <p class="aqua-carousel-caption mb-3" data-carousel-status aria-live="polite">1 / 6 — DOT Platform Login Screen</p>
+
+                            <p>Developed a full stack web application to simulate real time stock trading. Engineered the back end with Python and Flask. Integrated with MySQL database for user credentials and transaction history. Designed a responsive interface using HTML, CSS, and Bootstrap. Implemented GIT for version control. The application was deployed to a production-like environment using AWS EC2. This involved provisioning an Ubuntu instance and configuring a Security Group to manage inbound traffic, explicitly allowing SSH (port 22) and the Flask application port 5000. The codebase was cloned via Git, dependencies were installed, and the app was executed using <code>flask run --host=0.0.0.0 --port=5000</code>.</p>
+
+                            <div class="aqua-tags">
+                                <span class="aqua-tag">Python (Flask)</span>
+                                <span class="aqua-tag">MySQL</span>
+                                <span class="aqua-tag">Bootstrap 5</span>
+                                <span class="aqua-tag">AWS</span>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+            </main>
         </div>
-    </nav>
 
-    <!-- Header -->
-    <header class="container text-center my-4">
-        <h1>My Projects</h1>
-        <p class="text-muted">A showcase of my technical work and learning experiences</p>
-    </header>
-
-    <!-- Main Content -->
-    <main class="container">
-        <section id="projects">
-
-
-
- <!-- Skills Applied Section -->
-        <section id="skills-applied" class="my-5">
-            <h2>Skills Demonstrated Through Projects</h2>
-            <div class="row">
-                <div class="col-md-6">
-                    <ul>
-                        <li><strong>Full Stack Development:</strong> Engineered web applications using Python (Flask),
-                            MySQL, and HTML/CSS.</li>
-                        <li><strong>System Administration:</strong> Configured Active Directory, Domain Controllers, and
-                            Group Policies (GPO) in a Proxmox environment.</li>
-                        <li><strong>Database Management:</strong> Integrated MySQL databases for user authentication and
-                            transaction tracking.</li>
-                        <li><strong>Frontend Design:</strong> Created responsive, user-friendly interfaces using
-                            Bootstrap and modern Web Design principles.</li>
-                    </ul>
-                </div>
-                <div class="col-md-6">
-                    <ul>
-                        <li><strong>OS Deployment & Compliance:</strong> Managed cross-platform upgrades
-                            (Windows/Ubuntu) to bring devices into compliance with security policies.</li>
-                        <li><strong>Cloud Infrastructure & Deployment:</strong> Deployed a full-stack application to an AWS EC2 instance, configuring Linux environments, and  security groups.</li>
-                        <li><strong>IT Asset Management:</strong> Executed high-volume inventory audits (1500+ devices)
-                            using inventory management to ensure data accuracy.</li>
-                        <li><strong>Version Control:</strong> Utilized Git and GitHub for source code management and
-                            project documentation.</li>
-                    </ul>
-                </div>
+        <footer class="aqua-footer">
+            <div class="aqua-footer-links">
+                <a href="mailto:demumbrum@live.com">demumbrum@live.com</a>
+                <span class="aqua-footer-sep" aria-hidden="true">|</span>
+                <a href="https://www.linkedin.com/in/daniel-demumbrum-b523322ba" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+                <span class="aqua-footer-sep" aria-hidden="true">|</span>
+                <a href="total.html">Sports Total Predictor</a>
             </div>
-        </section>
-
-
-            <!-- Project 1 -->
-            <div class="project-card">
-                <h3 class="project-title">Inventory Audit</h3>
-                <p><strong>Role:</strong> Lead Auditor | <strong>Duration:</strong> Summer 2023, 2024, & 2025</p>
-                <p>Executed a comprehensive IT inventory audit of 1500+ devices (Computers, Servers, Monitors, Printers,
-                    and Other High Expense Equipment) using Airtable for tracking and validation, improving device
-                    location and ownership data accuracy for audit and security compliance.</p>
-                <div class="mt-3">
-                    <span class="project-tech">Airtable Database</span>
-                    <span class="project-tech">Inventory Management</span>
-                    <span class="project-tech">Data Accuracy & Integrity</span>
-                </div>
-            </div>
-
-            <!-- Project 2 -->
-            <div class="project-card">
-                <h3 class="project-title">Windows 10/ Ubuntu System Upgrades</h3>
-                <p><strong>Role:</strong> Lead Deployment Technician | <strong>Duration:</strong> 2022-Present</p>
-                <p>Led the OS compliance project for department, successfully upgrading 100+ devices from end-of-life OS
-                    (Windows 10/Ubuntu 20) to compliant versions, reducing security risk and bringing computers within
-                    compliamce of ASU's policies.</p>
-                <div class="mt-3">
-                    <span class="project-tech">Windows</span>
-                    <span class="project-tech">Ubuntu</span>
-                    <span class="project-tech">OS Upgrade & Deployment</span>
-                    <span class="project-tech">System Compliance & Security</span>
-                </div>
-            </div>
-
-            <!-- Project 3 -->
-            <div class="project-card">
-                <h3 class="project-title">Windows Server Homelab</h3>
-                <p><strong>Role:</strong> Student Learner | <strong>Duration:</strong> 2025</p>
-                <p>Set up a complete Active Directory environment in a virtual lab, including domain controllers, group
-                    policies, and user management. I used concepts and principles I have learned from my Information
-                    Technology classes and from work experience to showcase my knowledge in operating systems and Active
-                    Directory administration.</p>
-                <div class="mt-3">
-                    <span class="project-tech">Proxmox</span>
-                    <span class="project-tech">Windows Server</span>
-                    <span class="project-tech">System Administration</span>
-                    <span class="project-tech">System Design</span>
-                </div>
-            </div>
-
-            <!-- Project 4 -->
-            <div class="project-card">
-                <h3 class="project-title">Personal Portfolio Website</h3>
-                <p><strong>Role:</strong> Developer | <strong>Duration:</strong> 2024</p>
-                <p>Created a responsive portfolio website using HTML, CSS, and Bootstrap to showcase my technical skills
-                    and resume. Implemented modern web design principles learned through coursework, This includes using
-                    bootstrap to handle the frontend and github for version control </p>
-                <div class="mt-3">
-                    <span class="project-tech">HTML/CSS</span>
-                    <span class="project-tech">Bootstrap</span>
-                    <span class="project-tech">GitHub</span>
-                </div>
-            </div>
-
-            <!-- Academic Projects Section -->
-            <h2>Academic Projects</h2>
-
-            <div class="project-card">
-                <h3 class="project-title">IFT Capstone Project</h3>
-                <p><strong>Course:</strong> Information Technology Capstone | <strong>Year:</strong> Fall 2025</p>
-
-                <div id="capstoneCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
-                    <div class="carousel-indicators">
-                        <button type="button" data-bs-target="#capstoneCarousel" data-bs-slide-to="0" class="active"
-                            aria-current="true" aria-label="Slide 1"></button>
-                        <button type="button" data-bs-target="#capstoneCarousel" data-bs-slide-to="1"
-                            aria-label="Slide 2"></button>
-                        <button type="button" data-bs-target="#capstoneCarousel" data-bs-slide-to="2"
-                            aria-label="Slide 3"></button>
-                        <button type="button" data-bs-target="#capstoneCarousel" data-bs-slide-to="3"
-                            aria-label="Slide 4"></button>
-                        <button type="button" data-bs-target="#capstoneCarousel" data-bs-slide-to="4"
-                            aria-label="Slide 5"></button>
-                        <button type="button" data-bs-target="#capstoneCarousel" data-bs-slide-to="5"
-                            aria-label="Slide 6"></button>
-                    </div>
-
-                    <div class="carousel-inner rounded shadow-sm">
-                        <div class="carousel-item active">
-                            <img src="project_pictures/SS1.png" class="d-block w-100" alt="DOT Platform Login Screen">
-                        </div>
-                        <div class="carousel-item">
-                            <img src="project_pictures/SS2.png" class="d-block w-100"
-                                alt="User Dashboard with Stock Overview">
-                        </div>
-                        <div class="carousel-item">
-                            <img src="project_pictures/SS3.png" class="d-block w-100"
-                                alt="Buy and Sell Stocks Interface">
-                        </div>
-                        <div class="carousel-item">
-                            <img src="project_pictures/SS4.png" class="d-block w-100" alt="Order History Log">
-                        </div>
-                        <div class="carousel-item">
-                            <img src="project_pictures/SS5.png" class="d-block w-100"
-                                alt="Admin Market Schedule and Edit Stock">
-                        </div>
-                        <div class="carousel-item">
-                            <img src="project_pictures/SS6.png" class="d-block w-100" alt="MySQL Database Backend">
-                        </div>
-                    </div>
-
-                    <button class="carousel-control-prev" type="button" data-bs-target="#capstoneCarousel"
-                        data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Previous</span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#capstoneCarousel"
-                        data-bs-slide="next">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Next</span>
-                    </button>
-                </div>
-                <div class="mt-3">
-                    <p>Developed a full stack web application to simulate real time stock trading. Engineered the back
-                        end with Python and Flask. Integrated with MySQL database for user credentials and transaction
-                        history. Designed a responsive interface using HTML, CSS, and Bootstrap. Implemented GIT for
-                        version control. The application was deployed to a production-like environment using AWS EC2. 
-                        This involved provisioning an Ubuntu instance and configuring a Security Group to manage inbound
-                         traffic, explicitly allowing SSH (port 22) and the Flask application port 5000. The codebase was
-                          cloned via Git, dependencies were installed, and the app was executed using flask run --host=0.0.0.0
-                           --port=5000.</p>
-
-                    <div class="mt-2">
-                        <span class="project-tech">Python (Flask)</span>
-                        <span class="project-tech">MySQL</span>
-                        <span class="project-tech">Bootstrap 5</span>
-                        <span class="project-tech">AWS</span>
-                    </div>
-                </div>
-            </div>
-
-        </section>
-    </main>
-
-<footer class="container-fluid bg-light py-3 border-top mt-5">
-    <div class="container text-center">
-        <p class="mb-0">
-            <a href="mailto:demumbrum@live.com" class="text-decoration-none" style="color: var(--asu-maroon);">
-                demumbrum@live.com
-            </a>
-            <span class="mx-3 text-muted">|</span>
-            <a href="https://www.linkedin.com/in/daniel-demumbrum-b523322ba" target="_blank" rel="noopener noreferrer"
-                class="text-decoration-none" style="color: var(--asu-maroon);">
-                LinkedIn Profile
-            </a>
-        </p>
+            <p class="aqua-footer-copy">demumbrum.xyz — Resume · Projects · Media · Total</p>
+        </footer>
     </div>
-</footer>    
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="site.js"></script>
 </body>
 
 </html>

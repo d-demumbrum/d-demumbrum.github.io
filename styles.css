@@ -1,0 +1,1191 @@
+/* ==========================================================================
+   Daniel DeMumbrum — Classic Early-2000s Apple Aqua Design System
+   Inspired by Mac OS X 10.0–10.3 "Aqua" & apple.com (2001–2005)
+   ========================================================================== */
+
+:root {
+    /* Aqua Palette */
+    --aqua-bg-base: #e6e9ee;
+    --aqua-stripe-a: #eaedf2;
+    --aqua-stripe-b: #dfe3ea;
+
+    --aqua-blue-light: #8ac6ff;
+    --aqua-blue-mid: #3a8ee6;
+    --aqua-blue-deep: #155ec2;
+    --aqua-blue-glow: #6ab9ff;
+    --aqua-blue-ink: #134a94;
+    --aqua-blue-link: #0f5ec4;
+    --aqua-blue-link-hover: #0a428c;
+    --aqua-focus-ring: rgba(52, 132, 240, 0.42);
+
+    --chrome-top: #f7f8fa;
+    --chrome-mid: #e0e3e8;
+    --chrome-bottom: #c9ced6;
+    --chrome-border: #8e949f;
+    --chrome-inner-highlight: rgba(255, 255, 255, 0.88);
+
+    --ink-primary: #22262b;
+    --ink-secondary: #4a515a;
+    --ink-muted: #68717c;
+    --ink-engraved: rgba(255, 255, 255, 0.88);
+
+    --paper: #ffffff;
+    --well-bg: #f3f5f8;
+    --rule: #d0d5dd;
+    --rule-strong: #b4bcc8;
+
+    --lcd-top: #eaf4fc;
+    --lcd-mid: #ddebf8;
+    --lcd-bottom: #cfe2f3;
+    --lcd-border: #7c96b2;
+    --lcd-ink: #16304c;
+
+    /* Accent tints for employer headings (readable on white) */
+    --asu-gold-ink: #9c6a00;
+    --asu-maroon-ink: #7d1a38;
+    --tmobile-ink: #c60065;
+
+    /* Typography */
+    --font-ui: "Lucida Grande", "Lucida Sans Unicode", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-mono: "Monaco", "Menlo", "Consolas", ui-monospace, monospace;
+
+    /* Radii & Shadows */
+    --radius-window: 10px;
+    --radius-panel: 7px;
+    --radius-input: 5px;
+    --radius-pill: 9999px;
+
+    --shadow-window:
+        0 18px 42px rgba(24, 34, 52, 0.22),
+        0 4px 12px rgba(24, 34, 52, 0.14),
+        0 0 0 1px rgba(96, 106, 122, 0.6);
+
+    --shadow-tab-active:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        inset 0 -2px 5px rgba(154, 214, 255, 0.72),
+        0 2px 6px rgba(18, 78, 168, 0.35);
+
+    --shadow-well:
+        inset 0 2px 5px rgba(20, 32, 48, 0.14),
+        0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-primary);
+    /* Iconic Mac OS X Jaguar/Panther brushed horizontal pinstripe desktop */
+    background-color: var(--aqua-bg-base);
+    background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 60%),
+        repeating-linear-gradient(
+            180deg,
+            var(--aqua-stripe-a) 0px,
+            var(--aqua-stripe-a) 2px,
+            var(--aqua-stripe-b) 2px,
+            var(--aqua-stripe-b) 4px
+        );
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+    padding: 0 16px 32px;
+}
+
+/* Accessible focus rings */
+:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--aqua-focus-ring);
+}
+
+/* Skip link */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    z-index: 1000;
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--aqua-blue-deep);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    left: 12px;
+}
+
+/* Links */
+a {
+    color: var(--aqua-blue-link);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--aqua-blue-link-hover);
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   Site Shell
+   ========================================================================== */
+
+.aqua-shell {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================================================
+   Early-00s Apple.com Top Tabbed Navigation Bar
+   ========================================================================== */
+
+.aqua-global-header {
+    padding-top: 18px;
+    position: relative;
+    z-index: 20;
+}
+
+.aqua-menubar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 10px;
+}
+
+.aqua-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px 10px 4px;
+    text-decoration: none;
+    color: var(--ink-primary);
+    flex-shrink: 0;
+}
+
+.aqua-brand:hover {
+    text-decoration: none;
+}
+
+/* Glossy Aqua jewel monogram badge */
+.aqua-orb-logo {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: #fff;
+    text-shadow: 0 -1px 1px rgba(10, 44, 102, 0.7);
+    border: 1px solid #164e9a;
+    background:
+        radial-gradient(ellipse 75% 48% at 50% 20%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.1) 100%),
+        linear-gradient(180deg, #5daeff 0%, #2478e2 48%, #1558bc 52%, #55a9ff 100%);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.8),
+        inset 0 -2px 4px rgba(145, 212, 255, 0.65),
+        0 2px 5px rgba(18, 56, 118, 0.32);
+    overflow: hidden;
+}
+
+.aqua-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.aqua-brand-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #20252b;
+    text-shadow: 0 1px 0 var(--ink-engraved);
+}
+
+.aqua-brand-sub {
+    font-size: 11px;
+    color: var(--ink-muted);
+    text-shadow: 0 1px 0 var(--ink-engraved);
+}
+
+/* Iconic raised apple.com tabs */
+.aqua-tabs {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.aqua-tab-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 22px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #2f353d;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    border-radius: 8px 8px 0 0;
+    border: 1px solid #969da8;
+    border-bottom: none;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.35) 48%, rgba(210, 216, 224, 0.1) 50%, rgba(255, 255, 255, 0.35) 100%),
+        linear-gradient(180deg, #f3f5f8 0%, #dfe3ea 52%, #cfd4dc 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 -1px 2px rgba(0, 0, 0, 0.04);
+    transition: background 140ms ease, color 140ms ease, padding 140ms ease;
+    white-space: nowrap;
+}
+
+.aqua-tab-link:hover {
+    color: #103c7d;
+    text-decoration: none;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.45) 48%, rgba(190, 216, 248, 0.18) 50%, rgba(215, 232, 252, 0.5) 100%),
+        linear-gradient(180deg, #f7faff 0%, #e1ecf9 52%, #cdddf2 100%);
+}
+
+/* Active Aqua Blue Gel Tab */
+.aqua-tab-link.active,
+.aqua-tab-link[aria-current="page"] {
+    padding-top: 11px;
+    padding-bottom: 11px;
+    color: #ffffff;
+    text-shadow: 0 -1px 1px rgba(10, 44, 102, 0.72);
+    border-color: #1851a3;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.24) 47%, rgba(255, 255, 255, 0) 50%, rgba(140, 208, 255, 0.35) 100%),
+        linear-gradient(180deg, #5daeff 0%, #267be4 48%, #145cc2 52%, #449bf6 100%);
+    box-shadow: var(--shadow-tab-active);
+    z-index: 2;
+}
+
+/* Mobile menu toggle button */
+.aqua-menu-toggle {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   Main Mac OS X Aqua Window Frame
+   ========================================================================== */
+
+.aqua-window {
+    background: var(--paper);
+    border-radius: var(--radius-window);
+    box-shadow: var(--shadow-window);
+    overflow: hidden;
+    position: relative;
+    z-index: 10;
+}
+
+/* Classic Brushed Silver / Pinstripe Title Bar */
+.aqua-titlebar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 6px 84px;
+    border-bottom: 1px solid var(--chrome-border);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.04) 100%),
+        repeating-linear-gradient(
+            180deg,
+            #e8ebef 0px,
+            #e8ebef 2px,
+            #dde1e7 2px,
+            #dde1e7 4px
+        );
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Traffic Light Aqua Orbs */
+.aqua-traffic-lights {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.aqua-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    position: relative;
+    box-shadow:
+        inset 0 -2px 2px rgba(255, 255, 255, 0.55),
+        0 1px 1px rgba(255, 255, 255, 0.75);
+}
+
+.aqua-dot::before {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 2px;
+    right: 2px;
+    height: 45%;
+    border-radius: 50%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.1));
+}
+
+.aqua-dot--red {
+    border: 1px solid #9e2a25;
+    background: radial-gradient(circle at 50% 65%, #ff8a82 0%, #f0473f 55%, #bf261e 100%);
+}
+
+.aqua-dot--yellow {
+    border: 1px solid #a7740c;
+    background: radial-gradient(circle at 50% 65%, #ffe680 0%, #f7bd28 55%, #c58a08 100%);
+}
+
+.aqua-dot--green {
+    border: 1px solid #227928;
+    background: radial-gradient(circle at 50% 65%, #9af094 0%, #3dc447 55%, #1c8c26 100%);
+}
+
+.aqua-titlebar-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: #2b3139;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+}
+
+/* Sub-header Hero Banner */
+.aqua-hero {
+    padding: 26px 32px 22px;
+    text-align: center;
+    background: linear-gradient(180deg, #ffffff 0%, #f2f6fb 100%);
+    border-bottom: 1px solid var(--rule);
+    box-shadow: inset 0 1px 0 #ffffff;
+}
+
+.aqua-hero h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: #1c222b;
+    line-height: 1.2;
+}
+
+.aqua-hero-subtitle {
+    margin: 8px auto 0;
+    max-width: 560px;
+    font-size: 14px;
+    color: var(--ink-secondary);
+}
+
+.aqua-hero-actions {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Window Document Body */
+.aqua-content {
+    padding: 28px 34px 36px;
+}
+
+.aqua-content--narrow {
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   Typography & Section Headings
+   ========================================================================== */
+
+.aqua-section {
+    margin-bottom: 30px;
+}
+
+.aqua-section:last-child {
+    margin-bottom: 0;
+}
+
+.aqua-section > h2,
+.aqua-heading {
+    margin: 0 0 14px;
+    padding: 0 0 7px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--aqua-blue-ink);
+    border-bottom: 1px solid var(--rule-strong);
+    box-shadow: 0 1px 0 #f4f6f9;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.aqua-section > h2::before,
+.aqua-heading::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 1px solid #164e9a;
+    background:
+        radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 60%),
+        linear-gradient(180deg, #5daeff 0%, #1d6fd6 100%);
+    box-shadow: inset 0 -1px 2px rgba(155, 214, 255, 0.8);
+}
+
+.aqua-content h3 {
+    margin: 0 0 4px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1f252d;
+}
+
+.aqua-content h4 {
+    margin: 14px 0 6px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #363e48;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.aqua-content p {
+    margin: 0 0 12px;
+}
+
+.aqua-content ul {
+    margin: 0 0 14px;
+    padding-left: 20px;
+}
+
+.aqua-content li {
+    margin-bottom: 5px;
+}
+
+.aqua-dates {
+    font-style: italic;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin: 2px 0 10px !important;
+}
+
+.tmobile-text {
+    color: var(--tmobile-ink);
+}
+
+.asu-text {
+    color: var(--asu-gold-ink);
+}
+
+/* ==========================================================================
+   Iconic Aqua Gel Pill Buttons
+   ========================================================================== */
+
+.aqua-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 18px;
+    min-height: 30px;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    user-select: none;
+    overflow: hidden;
+    transition: filter 120ms ease, transform 80ms ease, box-shadow 120ms ease;
+
+    /* Default: Pearl / Graphite Aqua secondary button */
+    color: #242a32;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+    border: 1px solid #8a929e;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.32) 48%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0.52) 100%),
+        linear-gradient(180deg, #f2f4f7 0%, #d8dde4 50%, #c6cdd7 52%, #e6eaf0 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -2px 3px rgba(255, 255, 255, 0.65),
+        0 1px 2px rgba(20, 30, 48, 0.16);
+}
+
+.aqua-btn:hover {
+    text-decoration: none;
+    color: #161b22;
+    filter: brightness(1.04);
+}
+
+.aqua-btn:active {
+    transform: translateY(1px);
+    filter: brightness(0.95);
+    box-shadow:
+        inset 0 1px 3px rgba(20, 30, 48, 0.25),
+        0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Primary Default Aqua Blue Gel Button */
+.aqua-btn--primary {
+    color: #ffffff;
+    text-shadow: 0 -1px 1px rgba(10, 44, 102, 0.7);
+    border: 1px solid #164e9a;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.22) 47%, rgba(255, 255, 255, 0) 50%, rgba(162, 220, 255, 0.48) 100%),
+        linear-gradient(180deg, #6cb7ff 0%, #2b82ec 48%, #155ec2 52%, #48a2ff 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        inset 0 -2px 5px rgba(154, 214, 255, 0.75),
+        0 2px 5px rgba(20, 82, 174, 0.34);
+}
+
+.aqua-btn--primary:hover {
+    color: #ffffff;
+    filter: brightness(1.06);
+}
+
+.aqua-btn--primary:active {
+    filter: brightness(0.94);
+    box-shadow:
+        inset 0 2px 4px rgba(10, 44, 102, 0.45),
+        0 1px 1px rgba(255, 255, 255, 0.6);
+}
+
+.aqua-btn--lg {
+    width: 100%;
+    padding: 11px 24px;
+    font-size: 14.5px;
+    min-height: 40px;
+}
+
+.aqua-btn--sm {
+    padding: 4px 14px;
+    font-size: 12px;
+    min-height: 26px;
+}
+
+/* ==========================================================================
+   Aqua Disclosure Widgets (<details> / <summary>) — Resume Awards
+   ========================================================================== */
+
+.aqua-disclosure-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.aqua-disclosure {
+    margin-top: 10px;
+}
+
+.aqua-disclosure summary {
+    list-style: none;
+}
+
+.aqua-disclosure summary::-webkit-details-marker {
+    display: none;
+}
+
+.aqua-disclosure summary::before {
+    content: "▸";
+    display: inline-block;
+    font-size: 10px;
+    color: var(--aqua-blue-deep);
+    transition: transform 150ms ease;
+}
+
+.aqua-disclosure[open] summary::before {
+    transform: rotate(90deg);
+}
+
+.aqua-photo-well {
+    margin-top: 10px;
+    padding: 14px;
+    border-radius: var(--radius-panel);
+    background: var(--well-bg);
+    border: 1px solid var(--rule-strong);
+    box-shadow: var(--shadow-well);
+    text-align: center;
+}
+
+.aqua-photo-well img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 3px;
+    border: 4px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================================
+   Aqua Sheets / Cards (Experience, Projects, Media)
+   ========================================================================== */
+
+.aqua-card {
+    background: #ffffff;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-panel);
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow:
+        0 2px 6px rgba(24, 34, 52, 0.08),
+        inset 0 1px 0 #ffffff;
+    transition: box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.aqua-card:last-child {
+    margin-bottom: 0;
+}
+
+.aqua-card:hover {
+    border-color: #8aa4c8;
+    box-shadow:
+        0 4px 12px rgba(24, 52, 96, 0.12),
+        inset 0 1px 0 #ffffff;
+}
+
+.aqua-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 9px 16px;
+    border-bottom: 1px solid var(--rule);
+    background: linear-gradient(180deg, #f8fafc 0%, #e7ecf2 100%);
+    box-shadow: inset 0 1px 0 #ffffff;
+}
+
+.aqua-card-title {
+    margin: 0 !important;
+    font-size: 1rem !important;
+    font-weight: 700;
+    color: var(--aqua-blue-ink) !important;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.aqua-card-meta {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 600;
+}
+
+.aqua-card-body {
+    padding: 16px 18px;
+}
+
+/* Info Grid (Skills & Two-column layouts) */
+.aqua-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* Aqua Recessed Summary Box */
+.aqua-panel {
+    background: linear-gradient(180deg, #f8fafc 0%, #eff3f8 100%);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-panel);
+    padding: 16px 18px;
+    box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+/* Glossy Pearl Tech Pills */
+.aqua-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.aqua-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 11px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #24456d;
+    border-radius: var(--radius-pill);
+    border: 1px solid #9bb7d6;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.25) 50%, rgba(210, 230, 252, 0.5) 100%),
+        linear-gradient(180deg, #f2f8ff 0%, #d8e9fa 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Key/value inline badges for Projects */
+.aqua-meta-bar {
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px dotted var(--rule-strong);
+}
+
+/* ==========================================================================
+   QuickTime / iPhoto Style Carousel (Projects Capstone)
+   ========================================================================== */
+
+.aqua-carousel {
+    border-radius: var(--radius-panel);
+    border: 1px solid #7d8796;
+    background: #1f242b;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    margin-bottom: 16px;
+}
+
+.aqua-carousel-viewport {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #171b21;
+    overflow: hidden;
+}
+
+.aqua-carousel-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 260ms ease, visibility 260ms ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.aqua-carousel-slide.active {
+    opacity: 1;
+    visibility: visible;
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.aqua-carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #14181e;
+}
+
+/* Brushed metal QuickTime control bar */
+.aqua-carousel-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 12px;
+    border-top: 1px solid #8a929e;
+    background:
+        linear-gradient(180deg, #f3f5f8 0%, #dce0e6 50%, #c6ccd6 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.aqua-carousel-dots {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.aqua-carousel-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid #6b7482;
+    cursor: pointer;
+    background: radial-gradient(circle at 50% 30%, #f5f7fa 0%, #b9c1cd 100%);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px 0 rgba(255, 255, 255, 0.8);
+    transition: transform 120ms ease;
+}
+
+.aqua-carousel-dot.active {
+    border-color: #144b96;
+    background:
+        radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 60%),
+        linear-gradient(180deg, #6cb8ff 0%, #1660c7 100%);
+    box-shadow:
+        inset 0 -1px 2px rgba(154, 214, 255, 0.85),
+        0 0 5px rgba(34, 120, 232, 0.65);
+    transform: scale(1.15);
+}
+
+.aqua-carousel-caption {
+    font-size: 11.5px;
+    color: var(--ink-secondary);
+    text-align: center;
+    margin-top: 6px;
+}
+
+/* ==========================================================================
+   Media Embed Frame
+   ========================================================================== */
+
+.aqua-embed-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 5px;
+    overflow: hidden;
+    background: var(--well-bg);
+    border: 1px solid var(--rule-strong);
+    box-shadow: var(--shadow-well);
+}
+
+.aqua-embed-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* ==========================================================================
+   Sports Total Predictor — Classic Mac OS X Utility / Calculator Style
+   ========================================================================== */
+
+.aqua-calc-group {
+    background: linear-gradient(180deg, #f9fbfd 0%, #eff3f8 100%);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-panel);
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    box-shadow: inset 0 1px 0 #ffffff;
+}
+
+.aqua-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #2f3b4a;
+    margin-bottom: 6px;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.aqua-input,
+.aqua-select {
+    width: 100%;
+    min-height: 36px;
+    padding: 7px 11px;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    color: var(--ink-primary);
+    background-color: #ffffff;
+    border: 1px solid #8a94a2;
+    border-radius: var(--radius-input);
+    box-shadow:
+        inset 0 1px 3px rgba(18, 30, 48, 0.16),
+        0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.aqua-input--num {
+    font-family: var(--font-mono);
+    font-size: 17px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.aqua-select {
+    cursor: pointer;
+    background-image:
+        linear-gradient(180deg, #ffffff 0%, #f0f3f7 52%, #e2e7ee 100%);
+    box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.aqua-input:focus,
+.aqua-select:focus {
+    outline: none;
+    border-color: #1f74e0;
+    box-shadow:
+        0 0 0 3px var(--aqua-focus-ring),
+        inset 0 1px 2px rgba(18, 30, 48, 0.1);
+}
+
+.aqua-checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2f3b4a;
+}
+
+.aqua-checkbox-row input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #1c6ed6;
+    cursor: pointer;
+}
+
+/* Signature Backlit LCD Readout */
+.aqua-lcd {
+    margin-top: 18px;
+    padding: 18px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--lcd-border);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 40%),
+        linear-gradient(180deg, var(--lcd-top) 0%, var(--lcd-mid) 52%, var(--lcd-bottom) 100%);
+    box-shadow:
+        inset 0 2px 5px rgba(24, 52, 86, 0.16),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.8),
+        0 1px 0 rgba(255, 255, 255, 0.9);
+    color: var(--lcd-ink);
+}
+
+.aqua-lcd-title {
+    margin: 0 0 12px !important;
+    font-size: 11px !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #2c5580 !important;
+    text-align: center;
+}
+
+.aqua-lcd-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    text-align: center;
+}
+
+.aqua-lcd-cell {
+    padding: 10px 8px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(110, 140, 172, 0.35);
+}
+
+.aqua-lcd-cell--total {
+    background: rgba(255, 255, 255, 0.72);
+    border-color: rgba(34, 108, 198, 0.5);
+}
+
+.aqua-lcd-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #365c84;
+    margin-bottom: 4px;
+}
+
+.aqua-lcd-value {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #0e2845;
+    font-variant-numeric: tabular-nums;
+}
+
+.aqua-lcd-cell--total .aqua-lcd-value {
+    color: var(--aqua-blue-deep);
+}
+
+.aqua-lcd-info {
+    margin: 12px 0 0 !important;
+    padding-top: 10px;
+    border-top: 1px solid rgba(90, 124, 160, 0.28);
+    font-size: 12px;
+    text-align: center;
+    color: #2b4c70;
+    font-family: var(--font-mono);
+}
+
+/* ==========================================================================
+   Footer (Classic understated early-00s apple.com footer)
+   ========================================================================== */
+
+.aqua-footer {
+    width: 100%;
+    max-width: 920px;
+    margin: 18px auto 0;
+    padding: 12px 16px 4px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-muted);
+    text-shadow: 0 1px 0 var(--ink-engraved);
+}
+
+.aqua-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px 12px;
+    margin-bottom: 6px;
+}
+
+.aqua-footer-sep {
+    color: #9ba3b0;
+}
+
+.aqua-footer-copy {
+    margin: 0;
+    font-size: 11px;
+    color: #77808c;
+}
+
+/* Utility */
+.mt-0 { margin-top: 0; }
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 12px; }
+.mb-0 { margin-bottom: 0; }
+.mb-3 { margin-bottom: 12px; }
+.mb-4 { margin-bottom: 16px; }
+.text-muted { color: var(--ink-muted); }
+.text-center { text-align: center; }
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media (max-width: 720px) {
+    body {
+        padding: 0 10px 24px;
+    }
+
+    .aqua-global-header {
+        padding-top: 12px;
+    }
+
+    .aqua-menubar {
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 0 4px;
+    }
+
+    .aqua-brand {
+        padding: 4px 8px 8px 0;
+    }
+
+    .aqua-menu-toggle {
+        display: inline-flex;
+    }
+
+    .aqua-nav-wrap {
+        display: none;
+        width: 100%;
+        padding-bottom: 8px;
+    }
+
+    .aqua-nav-wrap.is-open {
+        display: block;
+    }
+
+    .aqua-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        width: 100%;
+    }
+
+    .aqua-tab-link {
+        border-radius: var(--radius-pill);
+        border-bottom: 1px solid #969da8;
+        padding: 8px 12px;
+    }
+
+    .aqua-tab-link.active,
+    .aqua-tab-link[aria-current="page"] {
+        border-bottom: 1px solid #1851a3;
+        padding: 8px 12px;
+    }
+
+    .aqua-titlebar {
+        padding: 6px 14px 6px 68px;
+        justify-content: flex-start;
+    }
+
+    .aqua-titlebar-text {
+        text-align: left;
+    }
+
+    .aqua-hero {
+        padding: 20px 18px 18px;
+    }
+
+    .aqua-content {
+        padding: 20px 16px 26px;
+    }
+
+    .aqua-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .aqua-lcd-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .aqua-lcd-value {
+        font-size: 1.7rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

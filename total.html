@@ -2,106 +2,167 @@
 <html lang="en">
 
 <head>
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEJFXET6VL"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-NEJFXET6VL');
-</script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NEJFXET6VL"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-NEJFXET6VL');
+    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sports Total Predictor</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Daniel DeMumbrum - Sports Total Predictor</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="min-h-screen flex items-center justify-center p-4 bg-gray-50">
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <div class="w-full max-w-lg bg-white shadow-xl rounded-xl p-8 space-y-6">
+    <div class="aqua-shell">
+        <header class="aqua-global-header">
+            <div class="aqua-menubar">
+                <a class="aqua-brand" href="index.html">
+                    <span class="aqua-orb-logo" aria-hidden="true">DD</span>
+                    <span class="aqua-brand-text">
+                        <span class="aqua-brand-name">Daniel DeMumbrum</span>
+                        <span class="aqua-brand-sub">IT Portfolio &amp; Tools</span>
+                    </span>
+                </a>
 
-        <h1 class="text-3xl font-bold text-center text-indigo-700">Sports Total Predictor</h1>
+                <button class="aqua-btn aqua-btn--sm aqua-menu-toggle" type="button"
+                    data-menu-toggle aria-expanded="false" aria-controls="site-nav">
+                    Menu
+                </button>
 
-        <!-- Sport Selection -->
-        <div class="bg-indigo-50 border border-indigo-200 p-4 rounded-lg">
-            <label for="sport" class="block text-sm font-medium text-indigo-700 mb-2">Select Sport</label>
-            <select id="sport" class="w-full p-2 border border-indigo-300 rounded-lg text-lg">
-                <option value="48,12,5">NBA (4 x 12 min)</option>
-                <option value="40,10,5">WNBA (4 x 10 min)</option>
-                <option value="40,20,5">NCAA Basketball (2 x 20 min)</option>
-                <option value="60,15,15">Football (4 x 15 min)</option>
-            </select>
-        </div>
-
-        <!-- Period Selection -->
-        <div class="bg-indigo-50 border border-indigo-200 p-4 rounded-lg">
-            <label for="period" class="block text-sm font-medium text-indigo-700 mb-2">Game Period</label>
-            <select id="period" class="w-full p-2 border border-indigo-300 rounded-lg text-lg">
-                <!-- Populated by JS -->
-            </select>
-        </div>
-
-        <!-- Scores -->
-        <div class="grid grid-cols-2 gap-4">
-            <div>
-                <label class="block text-sm font-medium text-gray-700">Team A Score</label>
-                <input type="number" id="scoreA" value="0" min="0" class="mt-1 w-full p-3 border rounded-lg text-xl">
+                <nav class="aqua-nav-wrap" id="site-nav" aria-label="Primary navigation" data-nav-wrap>
+                    <ul class="aqua-tabs">
+                        <li><a class="aqua-tab-link" href="index.html">Resume</a></li>
+                        <li><a class="aqua-tab-link" href="projects.html">Projects</a></li>
+                        <li><a class="aqua-tab-link" href="media.html">Media</a></li>
+                        <li><a class="aqua-tab-link active" aria-current="page" href="total.html">Total</a></li>
+                    </ul>
+                </nav>
             </div>
-            <div>
-                <label class="block text-sm font-medium text-gray-700">Team B Score</label>
-                <input type="number" id="scoreB" value="0" min="0" class="mt-1 w-full p-3 border rounded-lg text-xl">
-            </div>
-        </div>
+        </header>
 
-        <!-- Time Remaining -->
-        <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2">Time Remaining in Period</label>
-            <div class="grid grid-cols-2 gap-4">
-                <div>
-                    <input type="number" id="minutes" value="0" min="0" placeholder="Minutes"
-                        class="w-full p-3 border rounded-lg text-xl">
+        <div class="aqua-window">
+            <div class="aqua-titlebar">
+                <div class="aqua-traffic-lights" aria-hidden="true">
+                    <span class="aqua-dot aqua-dot--red"></span>
+                    <span class="aqua-dot aqua-dot--yellow"></span>
+                    <span class="aqua-dot aqua-dot--green"></span>
                 </div>
-                <div>
-                    <input type="number" id="seconds" value="0" min="0" max="59" placeholder="Seconds"
-                        class="w-full p-3 border rounded-lg text-xl">
-                </div>
+                <span class="aqua-titlebar-text">Sports Total Predictor.app</span>
             </div>
-        </div>
 
-        <!-- Overtime -->
-        <div class="bg-amber-50 border border-amber-200 p-4 rounded-lg">
-            <label class="flex items-center space-x-3">
-                <input type="checkbox" id="overtime" class="w-5 h-5 text-indigo-600 rounded">
-                <span class="text-sm font-medium text-gray-700">In Overtime</span>
-            </label>
-        </div>
-
-        <!-- Calculate Button -->
-        <button id="calc"
-            class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-lg transition shadow-md">
-            Predict Final Score
-        </button>
-
-        <!-- Results -->
-        <div class="p-5 bg-green-100 border-l-4 border-green-500 rounded-lg">
-            <h2 class="text-xl font-semibold text-green-700 mb-3">Predicted Final Score</h2>
-            <div class="space-y-2">
-                <p class="text-lg font-medium text-green-800">Team A: <span id="predA"
-                        class="text-2xl font-bold">0</span></p>
-                <p class="text-lg font-medium text-green-800">Team B: <span id="predB"
-                        class="text-2xl font-bold">0</span></p>
-                <div class="border-t-2 border-green-300 my-3 pt-3">
-                    <p class="text-lg font-medium text-green-800">Total: <span id="predTotal"
-                            class="text-2xl font-bold">0</span></p>
-                </div>
+            <div class="aqua-hero">
+                <h1>Sports Total Predictor</h1>
+                <p class="aqua-hero-subtitle">Project final scores and combined totals from live scoring pace</p>
             </div>
-            <p id="info" class="text-sm text-green-600 mt-3"></p>
+
+            <main class="aqua-content aqua-content--narrow" id="main-content">
+                <section class="aqua-section" aria-label="Score predictor controls">
+                    <!-- Sport Selection -->
+                    <div class="aqua-calc-group">
+                        <label for="sport" class="aqua-label">Select Sport</label>
+                        <select id="sport" class="aqua-select">
+                            <option value="48,12,5">NBA (4 x 12 min)</option>
+                            <option value="40,10,5">WNBA (4 x 10 min)</option>
+                            <option value="40,20,5">NCAA Basketball (2 x 20 min)</option>
+                            <option value="60,15,15">Football (4 x 15 min)</option>
+                        </select>
+                    </div>
+
+                    <!-- Period Selection -->
+                    <div class="aqua-calc-group">
+                        <label for="period" class="aqua-label">Game Period</label>
+                        <select id="period" class="aqua-select">
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+
+                    <!-- Scores -->
+                    <div class="aqua-calc-group">
+                        <div class="aqua-grid-2">
+                            <div>
+                                <label for="scoreA" class="aqua-label">Team A Score</label>
+                                <input type="number" id="scoreA" value="0" min="0" class="aqua-input aqua-input--num">
+                            </div>
+                            <div>
+                                <label for="scoreB" class="aqua-label">Team B Score</label>
+                                <input type="number" id="scoreB" value="0" min="0" class="aqua-input aqua-input--num">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Time Remaining -->
+                    <div class="aqua-calc-group">
+                        <span class="aqua-label">Time Remaining in Period</span>
+                        <div class="aqua-grid-2">
+                            <div>
+                                <label for="minutes" class="aqua-label">Minutes</label>
+                                <input type="number" id="minutes" value="0" min="0" placeholder="Minutes"
+                                    class="aqua-input aqua-input--num">
+                            </div>
+                            <div>
+                                <label for="seconds" class="aqua-label">Seconds</label>
+                                <input type="number" id="seconds" value="0" min="0" max="59" placeholder="Seconds"
+                                    class="aqua-input aqua-input--num">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Overtime -->
+                    <div class="aqua-calc-group">
+                        <label class="aqua-checkbox-row" for="overtime">
+                            <input type="checkbox" id="overtime">
+                            <span>In Overtime</span>
+                        </label>
+                    </div>
+
+                    <!-- Calculate Button -->
+                    <button id="calc" type="button" class="aqua-btn aqua-btn--primary aqua-btn--lg">
+                        Predict Final Score
+                    </button>
+
+                    <!-- Backlit LCD Readout -->
+                    <div class="aqua-lcd" aria-live="polite">
+                        <h2 class="aqua-lcd-title">Predicted Final Score</h2>
+                        <div class="aqua-lcd-grid">
+                            <div class="aqua-lcd-cell">
+                                <span class="aqua-lcd-label">Team A</span>
+                                <span id="predA" class="aqua-lcd-value">0</span>
+                            </div>
+                            <div class="aqua-lcd-cell">
+                                <span class="aqua-lcd-label">Team B</span>
+                                <span id="predB" class="aqua-lcd-value">0</span>
+                            </div>
+                            <div class="aqua-lcd-cell aqua-lcd-cell--total">
+                                <span class="aqua-lcd-label">Total</span>
+                                <span id="predTotal" class="aqua-lcd-value">0</span>
+                            </div>
+                        </div>
+                        <p id="info" class="aqua-lcd-info"></p>
+                    </div>
+                </section>
+            </main>
         </div>
+
+        <footer class="aqua-footer">
+            <div class="aqua-footer-links">
+                <a href="mailto:demumbrum@live.com">demumbrum@live.com</a>
+                <span class="aqua-footer-sep" aria-hidden="true">|</span>
+                <a href="https://www.linkedin.com/in/daniel-demumbrum-b523322ba" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+                <span class="aqua-footer-sep" aria-hidden="true">|</span>
+                <a href="total.html">Sports Total Predictor</a>
+            </div>
+            <p class="aqua-footer-copy">demumbrum.xyz — Resume · Projects · Media · Total</p>
+        </footer>
     </div>
 
+    <script src="site.js"></script>
     <script>
         const inputs = {
             sport: document.getElementById('sport'),
@@ -121,14 +182,12 @@
         };
 
         function updatePeriods() {
-            const [totalMinutes, periodMinutes, otMinutes] = inputs.sport.value.split(',').map(Number);
+            const [totalMinutes, periodMinutes] = inputs.sport.value.split(',').map(Number);
             const isOT = inputs.overtime.checked;
-            const currentSelection = inputs.period.value;
 
             inputs.period.innerHTML = '';
 
             if (isOT) {
-                // Add OT periods. Let's add a few reasonable ones.
                 for (let i = 1; i <= 6; i++) {
                     const option = document.createElement('option');
                     option.value = `OT${i}`;
@@ -136,12 +195,10 @@
                     inputs.period.appendChild(option);
                 }
             } else {
-                // Regular periods
                 const numPeriods = totalMinutes / periodMinutes;
                 for (let i = 1; i <= numPeriods; i++) {
                     const option = document.createElement('option');
                     option.value = i;
-                    // Naming convention: 2 periods = Halves, 4 periods = Quarters
                     const name = numPeriods === 2 ? `${i === 1 ? '1st' : '2nd'} Half` :
                         numPeriods === 4 ? `${i === 1 ? '1st' : i === 2 ? '2nd' : i === 3 ? '3rd' : '4th'} Quarter` :
                             `Period ${i}`;
@@ -149,14 +206,9 @@
                     inputs.period.appendChild(option);
                 }
             }
-
-            // Try to restore selection if valid, otherwise select first
-            // This might be tricky if switching between OT and Reg, so we might just default to first.
-            // If we were in OT and unchecked it, we go to last reg period? Or first? Let's default to first for now.
         }
 
         function calculate() {
-            // Parse sport config: [totalMinutes, periodMinutes, otMinutes]
             const [totalGameMinutes, periodMinutes, otMinutes] = inputs.sport.value.split(',').map(Number);
 
             const scoreA = parseFloat(inputs.scoreA.value) || 0;
@@ -170,29 +222,19 @@
             const periodVal = inputs.period.value;
 
             let elapsed = 0;
-            let totalGameDuration = totalGameMinutes * 60; // Regulation length in seconds
+            const totalGameDuration = totalGameMinutes * 60;
 
             if (isOT) {
-                // Regulation finished
                 elapsed += totalGameDuration;
-
-                // Add previous OT periods
-                const otNum = parseInt(periodVal.replace('OT', '')) || 1;
+                const otNum = parseInt(periodVal.replace('OT', ''), 10) || 1;
                 elapsed += (otNum - 1) * (otMinutes * 60);
-
-                // Add current OT elapsed
                 elapsed += (otMinutes * 60) - remainingInPeriod;
-
-                // For prediction, we usually predict to end of THIS OT period? 
-                // Or if it's close, maybe we don't project?
-                // The original logic projected to end of current OT period.
             } else {
-                const pNum = parseInt(periodVal) || 1;
+                const pNum = parseInt(periodVal, 10) || 1;
                 elapsed += (pNum - 1) * (periodMinutes * 60);
                 elapsed += (periodMinutes * 60) - remainingInPeriod;
             }
 
-            // If no time has elapsed, just show current scores
             if (elapsed <= 0) {
                 outputs.predA.textContent = Math.round(scoreA);
                 outputs.predB.textContent = Math.round(scoreB);
@@ -201,29 +243,21 @@
                 return;
             }
 
-            // Calculate rates (points per second)
             const rateA = scoreA / elapsed;
             const rateB = scoreB / elapsed;
 
-            // Determine remaining time to project for
             let remainingToPlay;
             if (isOT) {
-                // In OT, predict to end of current OT period only
-                // remainingInPeriod is exactly what's left in this OT period
                 remainingToPlay = remainingInPeriod;
             } else {
-                // In regulation, predict to end of regulation
                 remainingToPlay = totalGameDuration - elapsed;
             }
 
-            // Safety check
             if (remainingToPlay < 0) remainingToPlay = 0;
 
-            // Calculate predictions
             const predA = Math.round(scoreA + (rateA * remainingToPlay));
             const predB = Math.round(scoreB + (rateB * remainingToPlay));
 
-            // Display results
             outputs.predA.textContent = predA;
             outputs.predB.textContent = predB;
             outputs.predTotal.textContent = predA + predB;
@@ -233,7 +267,6 @@
             outputs.info.textContent = `Combined rate: ${rate} pts/min. Prediction for ${label}.`;
         }
 
-        // Event Listeners
         inputs.sport.addEventListener('change', () => {
             updatePeriods();
             calculate();
@@ -246,7 +279,7 @@
 
         inputs.period.addEventListener('change', calculate);
 
-        Object.values(inputs).forEach(input => {
+        Object.values(inputs).forEach((input) => {
             if (input !== inputs.sport && input !== inputs.overtime && input !== inputs.period) {
                 input.addEventListener('input', calculate);
                 input.addEventListener('change', calculate);
@@ -255,7 +288,6 @@
 
         document.getElementById('calc').addEventListener('click', calculate);
 
-        // Initial setup
         updatePeriods();
         calculate();
     </script>

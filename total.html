@@ -59,40 +59,52 @@
 
             <div class="aqua-hero">
                 <h1>Sports Total Predictor</h1>
-                <p class="aqua-hero-subtitle">Project final scores and combined totals from live scoring pace</p>
+                <p class="aqua-hero-subtitle">Blend live scoring pace with pre-game lines, required O/U pace, and game-script adjustments</p>
             </div>
 
-            <main class="aqua-content aqua-content--narrow" id="main-content">
+            <main class="aqua-content aqua-content--tool" id="main-content">
                 <section class="aqua-section" aria-label="Score predictor controls">
-                    <!-- Sport Selection -->
+                    <!-- Sport & Period -->
                     <div class="aqua-calc-group">
-                        <label for="sport" class="aqua-label">Select Sport</label>
-                        <select id="sport" class="aqua-select">
-                            <option value="48,12,5">NBA (4 x 12 min)</option>
-                            <option value="40,10,5">WNBA (4 x 10 min)</option>
-                            <option value="40,20,5">NCAA Basketball (2 x 20 min)</option>
-                            <option value="60,15,15">Football (4 x 15 min)</option>
-                        </select>
+                        <div class="aqua-grid-2">
+                            <div>
+                                <label for="sport" class="aqua-label">Select Sport</label>
+                                <select id="sport" class="aqua-select">
+                                    <option value="nba">NBA (4 × 12 min, 5m OT)</option>
+                                    <option value="wnba">WNBA (4 × 10 min, 5m OT)</option>
+                                    <option value="ncaab">NCAA Basketball (2 × 20 min, 5m OT)</option>
+                                    <option value="nfl">NFL Reg. Season (4 × 15 min, 10m OT)</option>
+                                    <option value="football">Football Playoffs / CFB (4 × 15 min, 15m OT)</option>
+                                    <option value="nhl">NHL (3 × 20 min, 5m OT)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="period" class="aqua-label">Game Period</label>
+                                <select id="period" class="aqua-select">
+                                    <!-- Populated by JS -->
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <label class="aqua-checkbox-row" for="overtime">
+                                <input type="checkbox" id="overtime">
+                                <span>In Overtime</span>
+                            </label>
+                        </div>
                     </div>
 
-                    <!-- Period Selection -->
-                    <div class="aqua-calc-group">
-                        <label for="period" class="aqua-label">Game Period</label>
-                        <select id="period" class="aqua-select">
-                            <!-- Populated by JS -->
-                        </select>
-                    </div>
-
-                    <!-- Scores -->
+                    <!-- Scores with One-Tap Quick-Add Buttons -->
                     <div class="aqua-calc-group">
                         <div class="aqua-grid-2">
                             <div>
                                 <label for="scoreA" class="aqua-label">Team A Score</label>
-                                <input type="number" id="scoreA" value="0" min="0" class="aqua-input aqua-input--num">
+                                <input type="number" id="scoreA" value="0" min="0" step="1" class="aqua-input aqua-input--num">
+                                <div class="aqua-quick-scores" id="quickA" aria-label="Quick score buttons for Team A"></div>
                             </div>
                             <div>
                                 <label for="scoreB" class="aqua-label">Team B Score</label>
-                                <input type="number" id="scoreB" value="0" min="0" class="aqua-input aqua-input--num">
+                                <input type="number" id="scoreB" value="0" min="0" step="1" class="aqua-input aqua-input--num">
+                                <div class="aqua-quick-scores" id="quickB" aria-label="Quick score buttons for Team B"></div>
                             </div>
                         </div>
                     </div>
@@ -103,48 +115,162 @@
                         <div class="aqua-grid-2">
                             <div>
                                 <label for="minutes" class="aqua-label">Minutes</label>
-                                <input type="number" id="minutes" value="0" min="0" placeholder="Minutes"
+                                <input type="number" id="minutes" value="12" min="0" max="12" step="1" placeholder="Minutes"
                                     class="aqua-input aqua-input--num">
                             </div>
                             <div>
                                 <label for="seconds" class="aqua-label">Seconds</label>
-                                <input type="number" id="seconds" value="0" min="0" max="59" placeholder="Seconds"
+                                <input type="number" id="seconds" value="0" min="0" max="59" step="1" placeholder="Seconds"
                                     class="aqua-input aqua-input--num">
+                            </div>
+                        </div>
+                        <p id="clockHint" class="aqua-hint">Max period clock: 12:00</p>
+                    </div>
+
+                    <!-- Optional Over/Under Lines -->
+                    <div class="aqua-calc-group">
+                        <div class="aqua-grid-2">
+                            <div>
+                                <label for="pregameLine" class="aqua-label">Pre-Game O/U Total (Optional)</label>
+                                <input type="number" id="pregameLine" min="0" step="0.5" placeholder="e.g. 226.5"
+                                    class="aqua-input aqua-input--num">
+                                <p class="aqua-hint">Anchors early-game estimates to closing line</p>
+                            </div>
+                            <div>
+                                <label for="liveLine" class="aqua-label">Current Live O/U Line (Optional)</label>
+                                <input type="number" id="liveLine" min="0" step="0.5" placeholder="e.g. 229.5"
+                                    class="aqua-input aqua-input--num">
+                                <p class="aqua-hint">Shows required pace &amp; projected edge</p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Overtime -->
+                    <!-- Game Script & Pace Adjustments -->
                     <div class="aqua-calc-group">
-                        <label class="aqua-checkbox-row" for="overtime">
-                            <input type="checkbox" id="overtime">
-                            <span>In Overtime</span>
-                        </label>
+                        <div class="aqua-grid-2">
+                            <div>
+                                <label for="gameScript" class="aqua-label">Game Script Adjustment</label>
+                                <select id="gameScript" class="aqua-select">
+                                    <option value="auto">Auto (Detect close / blowout)</option>
+                                    <option value="normal">Normal (No adjustment)</option>
+                                    <option value="close">Close / Late Fouls / Urgency</option>
+                                    <option value="blowout">Blowout / Clock Drain</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="paceAdjust" class="aqua-label">Manual Remaining Pace</label>
+                                <select id="paceAdjust" class="aqua-select">
+                                    <option value="0.85">Very Slow (−15%)</option>
+                                    <option value="0.90">Slow (−10%)</option>
+                                    <option value="0.95">Slightly Slow (−5%)</option>
+                                    <option value="1.00" selected>Normal (0%)</option>
+                                    <option value="1.05">Slightly Fast (+5%)</option>
+                                    <option value="1.10">Fast (+10%)</option>
+                                    <option value="1.15">Very Fast (+15%)</option>
+                                </select>
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- Calculate Button -->
-                    <button id="calc" type="button" class="aqua-btn aqua-btn--primary aqua-btn--lg">
-                        Predict Final Score
-                    </button>
+                    <!-- Action Buttons -->
+                    <div class="aqua-action-row">
+                        <button id="calc" type="button" class="aqua-btn aqua-btn--primary aqua-btn--lg">
+                            Predict Final Score
+                        </button>
+                        <button id="saveSnap" type="button" class="aqua-btn">Save Snapshot</button>
+                        <button id="resetGame" type="button" class="aqua-btn">Reset Game</button>
+                    </div>
 
                     <!-- Backlit LCD Readout -->
                     <div class="aqua-lcd" aria-live="polite">
-                        <h2 class="aqua-lcd-title">Predicted Final Score</h2>
+                        <h2 class="aqua-lcd-title" id="lcdTitle">Predicted Final Score</h2>
                         <div class="aqua-lcd-grid">
                             <div class="aqua-lcd-cell">
                                 <span class="aqua-lcd-label">Team A</span>
                                 <span id="predA" class="aqua-lcd-value">0</span>
+                                <span id="subA" class="aqua-lcd-sub"></span>
                             </div>
                             <div class="aqua-lcd-cell">
                                 <span class="aqua-lcd-label">Team B</span>
                                 <span id="predB" class="aqua-lcd-value">0</span>
+                                <span id="subB" class="aqua-lcd-sub"></span>
                             </div>
                             <div class="aqua-lcd-cell aqua-lcd-cell--total">
-                                <span class="aqua-lcd-label">Total</span>
+                                <span class="aqua-lcd-label" id="totalLabel">Projected Total</span>
                                 <span id="predTotal" class="aqua-lcd-value">0</span>
+                                <span id="subTotal" class="aqua-lcd-sub"></span>
                             </div>
                         </div>
+
+                        <!-- Live O/U Comparison Metrics -->
+                        <div class="aqua-lcd-metrics" id="ouMetrics">
+                            <div class="aqua-lcd-metric">
+                                <span class="aqua-lcd-label">Est. Range</span>
+                                <span id="rangeVal" class="aqua-lcd-metric-val">—</span>
+                            </div>
+                            <div class="aqua-lcd-metric">
+                                <span class="aqua-lcd-label" id="neededLabel">To Hit Live O/U</span>
+                                <span id="neededVal" class="aqua-lcd-metric-val">Enter line</span>
+                            </div>
+                            <div class="aqua-lcd-metric">
+                                <span class="aqua-lcd-label">Edge vs. Live Line</span>
+                                <span id="edgeVal" class="aqua-lcd-metric-val">—</span>
+                            </div>
+                        </div>
+
+                        <!-- Pace Comparison Bars -->
+                        <div class="aqua-pace-panel" id="pacePanel">
+                            <div class="aqua-pace-row">
+                                <span class="aqua-pace-label">Live Pace</span>
+                                <div class="aqua-pace-track"><div id="barLive" class="aqua-pace-fill aqua-pace-fill--live" style="width: 0%;"></div></div>
+                                <span id="valLive" class="aqua-pace-val">—</span>
+                            </div>
+                            <div class="aqua-pace-row" id="rowPre">
+                                <span class="aqua-pace-label">Pre-Game</span>
+                                <div class="aqua-pace-track"><div id="barPre" class="aqua-pace-fill aqua-pace-fill--pre" style="width: 0%;"></div></div>
+                                <span id="valPre" class="aqua-pace-val">—</span>
+                            </div>
+                            <div class="aqua-pace-row" id="rowReq">
+                                <span class="aqua-pace-label">Req. for O/U</span>
+                                <div class="aqua-pace-track"><div id="barReq" class="aqua-pace-fill aqua-pace-fill--req" style="width: 0%;"></div></div>
+                                <span id="valReq" class="aqua-pace-val">—</span>
+                            </div>
+                        </div>
+
+                        <div id="scriptAlert" class="aqua-lcd-alert" hidden></div>
                         <p id="info" class="aqua-lcd-info"></p>
+                    </div>
+                </section>
+
+                <!-- Game Snapshot Log -->
+                <section class="aqua-section" id="snapshots">
+                    <div class="aqua-card mb-0">
+                        <div class="aqua-card-header">
+                            <h3 class="aqua-card-title">Game Checkpoints</h3>
+                            <button id="clearSnaps" type="button" class="aqua-btn aqua-btn--sm">Clear Log</button>
+                        </div>
+                        <div class="aqua-card-body">
+                            <div class="aqua-table-wrap">
+                                <table class="aqua-table" id="snapTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Saved</th>
+                                            <th>Sport</th>
+                                            <th>Clock</th>
+                                            <th>Score</th>
+                                            <th>Projected</th>
+                                            <th>Live O/U</th>
+                                            <th>Edge</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="snapBody"></tbody>
+                                </table>
+                                <div id="snapEmpty" class="aqua-table-empty">
+                                    No snapshots saved yet. Click <strong>Save Snapshot</strong> during a game to track pace and line movement.
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </section>
             </main>
@@ -164,132 +290,584 @@
 
     <script src="site.js"></script>
     <script>
-        const inputs = {
-            sport: document.getElementById('sport'),
-            period: document.getElementById('period'),
-            scoreA: document.getElementById('scoreA'),
-            scoreB: document.getElementById('scoreB'),
-            minutes: document.getElementById('minutes'),
-            seconds: document.getElementById('seconds'),
-            overtime: document.getElementById('overtime')
+        const STORAGE_KEY = 'dd_total_snapshots_v1';
+
+        const SPORTS = {
+            nba: {
+                label: 'NBA', totalMin: 48, periodMin: 12, otMin: 5, numPeriods: 4,
+                periodLabel: 'Quarter', quickAdds: [1, 2, 3], unit: 'pts', sd: 14,
+                preHint: 'e.g. 226.5', liveHint: 'e.g. 229.5', blendPower: 1.0,
+                isBasket: true, isFootball: false, isHockey: false
+            },
+            wnba: {
+                label: 'WNBA', totalMin: 40, periodMin: 10, otMin: 5, numPeriods: 4,
+                periodLabel: 'Quarter', quickAdds: [1, 2, 3], unit: 'pts', sd: 11,
+                preHint: 'e.g. 162.5', liveHint: 'e.g. 165.5', blendPower: 1.0,
+                isBasket: true, isFootball: false, isHockey: false
+            },
+            ncaab: {
+                label: 'NCAAB', totalMin: 40, periodMin: 20, otMin: 5, numPeriods: 2,
+                periodLabel: 'Half', quickAdds: [1, 2, 3], unit: 'pts', sd: 12,
+                preHint: 'e.g. 142.5', liveHint: 'e.g. 145.5', blendPower: 1.0,
+                isBasket: true, isFootball: false, isHockey: false
+            },
+            nfl: {
+                label: 'NFL', totalMin: 60, periodMin: 15, otMin: 10, numPeriods: 4,
+                periodLabel: 'Quarter', quickAdds: [1, 3, 6, 7], unit: 'pts', sd: 10,
+                preHint: 'e.g. 45.5', liveHint: 'e.g. 48.5', blendPower: 1.35,
+                isBasket: false, isFootball: true, isHockey: false
+            },
+            football: {
+                label: 'Football', totalMin: 60, periodMin: 15, otMin: 15, numPeriods: 4,
+                periodLabel: 'Quarter', quickAdds: [1, 3, 6, 7], unit: 'pts', sd: 11,
+                preHint: 'e.g. 51.5', liveHint: 'e.g. 54.5', blendPower: 1.35,
+                isBasket: false, isFootball: true, isHockey: false
+            },
+            nhl: {
+                label: 'NHL', totalMin: 60, periodMin: 20, otMin: 5, numPeriods: 3,
+                periodLabel: 'Period', quickAdds: [1], unit: 'goals', sd: 1.8,
+                preHint: 'e.g. 6.5', liveHint: 'e.g. 5.5', blendPower: 1.25,
+                isBasket: false, isFootball: false, isHockey: true
+            }
         };
 
-        const outputs = {
+        const els = {
+            sport: document.getElementById('sport'),
+            period: document.getElementById('period'),
+            overtime: document.getElementById('overtime'),
+            scoreA: document.getElementById('scoreA'),
+            scoreB: document.getElementById('scoreB'),
+            quickA: document.getElementById('quickA'),
+            quickB: document.getElementById('quickB'),
+            minutes: document.getElementById('minutes'),
+            seconds: document.getElementById('seconds'),
+            clockHint: document.getElementById('clockHint'),
+            pregameLine: document.getElementById('pregameLine'),
+            liveLine: document.getElementById('liveLine'),
+            gameScript: document.getElementById('gameScript'),
+            paceAdjust: document.getElementById('paceAdjust'),
+            calc: document.getElementById('calc'),
+            saveSnap: document.getElementById('saveSnap'),
+            resetGame: document.getElementById('resetGame'),
+            lcdTitle: document.getElementById('lcdTitle'),
+            totalLabel: document.getElementById('totalLabel'),
             predA: document.getElementById('predA'),
             predB: document.getElementById('predB'),
             predTotal: document.getElementById('predTotal'),
-            info: document.getElementById('info')
+            subA: document.getElementById('subA'),
+            subB: document.getElementById('subB'),
+            subTotal: document.getElementById('subTotal'),
+            rangeVal: document.getElementById('rangeVal'),
+            neededLabel: document.getElementById('neededLabel'),
+            neededVal: document.getElementById('neededVal'),
+            edgeVal: document.getElementById('edgeVal'),
+            barLive: document.getElementById('barLive'),
+            barPre: document.getElementById('barPre'),
+            barReq: document.getElementById('barReq'),
+            valLive: document.getElementById('valLive'),
+            valPre: document.getElementById('valPre'),
+            valReq: document.getElementById('valReq'),
+            rowPre: document.getElementById('rowPre'),
+            rowReq: document.getElementById('rowReq'),
+            scriptAlert: document.getElementById('scriptAlert'),
+            info: document.getElementById('info'),
+            snapTable: document.getElementById('snapTable'),
+            snapBody: document.getElementById('snapBody'),
+            snapEmpty: document.getElementById('snapEmpty'),
+            clearSnaps: document.getElementById('clearSnaps')
         };
 
-        function updatePeriods() {
-            const [totalMinutes, periodMinutes] = inputs.sport.value.split(',').map(Number);
-            const isOT = inputs.overtime.checked;
+        let lastSnapshotState = null;
 
-            inputs.period.innerHTML = '';
+        function clamp(val, min, max) {
+            return Math.min(Math.max(val, min), max);
+        }
 
+        function getSport() {
+            return SPORTS[els.sport.value] || SPORTS.nba;
+        }
+
+        function getCurrentPeriodMaxMinutes() {
+            const sport = getSport();
+            return els.overtime.checked ? sport.otMin : sport.periodMin;
+        }
+
+        function formatClock(min, sec) {
+            return `${min}:${String(sec).padStart(2, '0')}`;
+        }
+
+        function ordinal(n) {
+            if (n === 1) return '1st';
+            if (n === 2) return '2nd';
+            if (n === 3) return '3rd';
+            return `${n}th`;
+        }
+
+        function renderQuickButtons(container, inputEl, sport) {
+            container.innerHTML = '';
+            const minusBtn = document.createElement('button');
+            minusBtn.type = 'button';
+            minusBtn.className = 'aqua-btn aqua-btn--sm aqua-quick-btn aqua-quick-btn--minus';
+            minusBtn.textContent = '−1';
+            minusBtn.addEventListener('click', () => {
+                const cur = Math.max(0, parseFloat(inputEl.value) || 0);
+                inputEl.value = Math.max(0, cur - 1);
+                calculate();
+            });
+            container.appendChild(minusBtn);
+
+            sport.quickAdds.forEach((pts) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'aqua-btn aqua-btn--sm aqua-quick-btn';
+                btn.textContent = `+${pts}`;
+                btn.addEventListener('click', () => {
+                    const cur = Math.max(0, parseFloat(inputEl.value) || 0);
+                    inputEl.value = cur + pts;
+                    calculate();
+                });
+                container.appendChild(btn);
+            });
+        }
+
+        function updateSportUI(resetClockToMax = false) {
+            const sport = getSport();
+            const isOT = els.overtime.checked;
+
+            els.pregameLine.placeholder = sport.preHint;
+            els.liveLine.placeholder = sport.liveHint;
+            els.pregameLine.step = sport.isHockey ? '0.5' : '0.5';
+            els.liveLine.step = '0.5';
+
+            renderQuickButtons(els.quickA, els.scoreA, sport);
+            renderQuickButtons(els.quickB, els.scoreB, sport);
+
+            els.period.innerHTML = '';
             if (isOT) {
                 for (let i = 1; i <= 6; i++) {
-                    const option = document.createElement('option');
-                    option.value = `OT${i}`;
-                    option.textContent = `Overtime ${i}`;
-                    inputs.period.appendChild(option);
+                    const opt = document.createElement('option');
+                    opt.value = `OT${i}`;
+                    opt.textContent = `Overtime ${i}`;
+                    els.period.appendChild(opt);
                 }
             } else {
-                const numPeriods = totalMinutes / periodMinutes;
-                for (let i = 1; i <= numPeriods; i++) {
-                    const option = document.createElement('option');
-                    option.value = i;
-                    const name = numPeriods === 2 ? `${i === 1 ? '1st' : '2nd'} Half` :
-                        numPeriods === 4 ? `${i === 1 ? '1st' : i === 2 ? '2nd' : i === 3 ? '3rd' : '4th'} Quarter` :
-                            `Period ${i}`;
-                    option.textContent = name;
-                    inputs.period.appendChild(option);
+                for (let i = 1; i <= sport.numPeriods; i++) {
+                    const opt = document.createElement('option');
+                    opt.value = String(i);
+                    opt.textContent = `${ordinal(i)} ${sport.periodLabel}`;
+                    els.period.appendChild(opt);
                 }
             }
+
+            const maxMin = getCurrentPeriodMaxMinutes();
+            els.minutes.max = String(maxMin);
+            if (resetClockToMax || (parseFloat(els.minutes.value) || 0) > maxMin) {
+                els.minutes.value = String(maxMin);
+                els.seconds.value = '0';
+            }
+        }
+
+        function setBar(barEl, valEl, value, maxScale, unit) {
+            if (value === null || !Number.isFinite(value)) {
+                barEl.style.width = '0%';
+                valEl.textContent = '—';
+                return;
+            }
+            const pct = clamp((value / maxScale) * 100, 0, 100);
+            barEl.style.width = `${pct.toFixed(1)}%`;
+            valEl.textContent = `${value.toFixed(2)} ${unit}`;
         }
 
         function calculate() {
-            const [totalGameMinutes, periodMinutes, otMinutes] = inputs.sport.value.split(',').map(Number);
+            const sport = getSport();
+            const isOT = els.overtime.checked;
+            const periodVal = els.period.value;
+            const maxMin = getCurrentPeriodMaxMinutes();
+            const totalGameSec = sport.totalMin * 60;
+            const periodSec = sport.periodMin * 60;
+            const otSec = sport.otMin * 60;
 
-            const scoreA = parseFloat(inputs.scoreA.value) || 0;
-            const scoreB = parseFloat(inputs.scoreB.value) || 0;
+            // Validate & clamp scores
+            const rawScoreA = parseFloat(els.scoreA.value);
+            const rawScoreB = parseFloat(els.scoreB.value);
+            const scoreA = Number.isFinite(rawScoreA) ? Math.max(0, rawScoreA) : 0;
+            const scoreB = Number.isFinite(rawScoreB) ? Math.max(0, rawScoreB) : 0;
+            const currentTotal = scoreA + scoreB;
 
-            const remainingMinutes = parseFloat(inputs.minutes.value) || 0;
-            const remainingSeconds = parseFloat(inputs.seconds.value) || 0;
-            const remainingInPeriod = remainingMinutes * 60 + remainingSeconds;
+            // Validate & clamp clock
+            const inputMin = parseFloat(els.minutes.value);
+            const inputSec = parseFloat(els.seconds.value);
+            let minVal = Number.isFinite(inputMin) ? Math.floor(inputMin) : 0;
+            let secVal = Number.isFinite(inputSec) ? Math.floor(inputSec) : 0;
+            let clockWarn = false;
 
-            const isOT = inputs.overtime.checked;
-            const periodVal = inputs.period.value;
+            if (minVal < 0) { minVal = 0; clockWarn = true; }
+            if (secVal < 0) { secVal = 0; clockWarn = true; }
+            if (secVal > 59) { secVal = 59; clockWarn = true; }
+            if (minVal > maxMin) { minVal = maxMin; secVal = 0; clockWarn = true; }
+            if (minVal === maxMin && secVal > 0) { secVal = 0; clockWarn = true; }
 
+            if (clockWarn) {
+                els.clockHint.textContent = `Adjusted to valid range (0:00 – ${formatClock(maxMin, 0)})`;
+                els.clockHint.classList.add('aqua-hint--warn');
+            } else {
+                els.clockHint.textContent = `Max period clock: ${formatClock(maxMin, 0)}`;
+                els.clockHint.classList.remove('aqua-hint--warn');
+            }
+
+            const remainingInPeriod = minVal * 60 + secVal;
             let elapsed = 0;
-            const totalGameDuration = totalGameMinutes * 60;
+            let remainingToPlay = 0;
+            let periodShort = '';
 
             if (isOT) {
-                elapsed += totalGameDuration;
                 const otNum = parseInt(periodVal.replace('OT', ''), 10) || 1;
-                elapsed += (otNum - 1) * (otMinutes * 60);
-                elapsed += (otMinutes * 60) - remainingInPeriod;
+                elapsed = totalGameSec + (otNum - 1) * otSec + (otSec - remainingInPeriod);
+                remainingToPlay = remainingInPeriod;
+                periodShort = `OT${otNum}`;
             } else {
                 const pNum = parseInt(periodVal, 10) || 1;
-                elapsed += (pNum - 1) * (periodMinutes * 60);
-                elapsed += (periodMinutes * 60) - remainingInPeriod;
+                elapsed = (pNum - 1) * periodSec + (periodSec - remainingInPeriod);
+                remainingToPlay = Math.max(0, totalGameSec - elapsed);
+                periodShort = sport.numPeriods === 2 ? `H${pNum}` : `P${pNum}`;
+                if (sport.numPeriods === 4) periodShort = `Q${pNum}`;
             }
 
-            if (elapsed <= 0) {
-                outputs.predA.textContent = Math.round(scoreA);
-                outputs.predB.textContent = Math.round(scoreB);
-                outputs.predTotal.textContent = Math.round(scoreA) + Math.round(scoreB);
-                outputs.info.textContent = 'No time elapsed. Showing current scores.';
-                return;
+            const preGameVal = parseFloat(els.pregameLine.value);
+            const hasPre = Number.isFinite(preGameVal) && preGameVal > 0;
+            const liveLineVal = parseFloat(els.liveLine.value);
+            const hasLive = Number.isFinite(liveLineVal) && liveLineVal > 0;
+
+            const preRatePerSec = hasPre ? preGameVal / totalGameSec : null;
+            const liveRatePerSec = elapsed > 0 ? currentTotal / elapsed : null;
+            const rateA = elapsed > 0 ? scoreA / elapsed : 0;
+            const rateB = elapsed > 0 ? scoreB / elapsed : 0;
+
+            // Game Script & Manual Pace Adjustments (applied only to remaining time)
+            const manualPace = parseFloat(els.paceAdjust.value) || 1.0;
+            const scriptSetting = els.gameScript.value;
+            const margin = Math.abs(scoreA - scoreB);
+            let scriptFactor = 1.0;
+            let alertMsg = '';
+
+            if (scriptSetting === 'close') {
+                scriptFactor = sport.isBasket ? 1.12 : sport.isHockey ? 1.08 : 1.06;
+                alertMsg = sport.isBasket
+                    ? 'Game script: Close / late fouls (+12% remaining pace).'
+                    : sport.isHockey
+                        ? 'Game script: Empty-net upside (+8% remaining pace).'
+                        : 'Game script: Two-minute urgency (+6% remaining pace).';
+            } else if (scriptSetting === 'blowout') {
+                scriptFactor = sport.isBasket ? 0.92 : sport.isFootball ? 0.90 : 0.95;
+                alertMsg = sport.isFootball
+                    ? 'Game script: Blowout / clock drain (−10% remaining pace).'
+                    : 'Game script: Blowout / bench units (−8% remaining pace).';
+            } else if (scriptSetting === 'auto' && remainingToPlay > 0) {
+                if (sport.isBasket && margin <= 8 && remainingToPlay <= 150) {
+                    scriptFactor = 1.12;
+                    alertMsg = 'Auto-detected close late game (≤8 pt margin, ≤2:30 left): intentional-foul / OT Over risk (+12% remaining pace).';
+                } else if (sport.isBasket && !isOT && margin >= 20 && remainingToPlay <= 600) {
+                    scriptFactor = 0.92;
+                    alertMsg = 'Auto-detected blowout (20+ pt margin, ≤10:00 left): slower bench pace (−8% remaining pace).';
+                } else if (sport.isFootball && margin <= 8 && remainingToPlay <= 180) {
+                    scriptFactor = 1.05;
+                    alertMsg = 'Auto-detected tight late football game: 2-minute drill / OT upside (+5% remaining pace).';
+                } else if (sport.isFootball && !isOT && margin >= 21 && remainingToPlay <= 720) {
+                    scriptFactor = 0.92;
+                    alertMsg = 'Auto-detected blowout (21+ pt margin): heavy clock drain expected (−8% remaining pace).';
+                } else if (sport.isHockey && margin >= 1 && margin <= 2 && remainingToPlay <= 150) {
+                    scriptFactor = 1.08;
+                    alertMsg = 'Auto-detected 1–2 goal late hockey game: empty-net goal upside (+8% remaining pace).';
+                } else if (sport.isFootball && elapsed > 0 && elapsed < 600 && !hasPre) {
+                    alertMsg = 'Tip: Football scores in bursts (FG/TD). Enter a Pre-Game O/U Total for much steadier early projections.';
+                } else if (sport.isBasket && elapsed > 0 && elapsed < 300 && !hasPre) {
+                    alertMsg = 'Tip: Early basketball pace is noisy. Add a Pre-Game O/U Total to reduce overreaction.';
+                }
             }
 
-            const rateA = scoreA / elapsed;
-            const rateB = scoreB / elapsed;
+            const totalMultiplier = scriptFactor * manualPace;
 
-            let remainingToPlay;
-            if (isOT) {
-                remainingToPlay = remainingInPeriod;
+            // Pure Pace projection
+            const pureRemainingA = rateA * remainingToPlay;
+            const pureRemainingB = rateB * remainingToPlay;
+            const rawPureA = scoreA + pureRemainingA;
+            const rawPureB = scoreB + pureRemainingB;
+            const rawPureTotal = rawPureA + rawPureB;
+
+            // Blended projection (Pre-game line + live pace weighted by elapsed fraction)
+            let liveWeight = 1.0;
+            let rawPredA = rawPureA;
+            let rawPredB = rawPureB;
+            let rawPredTotal = rawPureTotal;
+
+            if (hasPre) {
+                const elapsedPct = isOT ? 1.0 : clamp(elapsed / totalGameSec, 0, 1);
+                liveWeight = Math.pow(elapsedPct, sport.blendPower);
+                const blendedBaseRate = elapsed > 0
+                    ? (liveWeight * liveRatePerSec) + ((1 - liveWeight) * preRatePerSec)
+                    : preRatePerSec;
+                const adjRemTotal = blendedBaseRate * remainingToPlay * totalMultiplier;
+
+                let shareA = 0.5;
+                if (currentTotal > 0) {
+                    // Gently pull split toward 50/50 early to avoid 100%/0% runaway splits
+                    const rawShareA = scoreA / currentTotal;
+                    shareA = (liveWeight * rawShareA) + ((1 - liveWeight) * 0.5);
+                }
+                rawPredA = scoreA + adjRemTotal * shareA;
+                rawPredB = scoreB + adjRemTotal * (1 - shareA);
+                rawPredTotal = rawPredA + rawPredB;
+            } else if (remainingToPlay > 0) {
+                const adjRemA = pureRemainingA * totalMultiplier;
+                const adjRemB = pureRemainingB * totalMultiplier;
+                rawPredA = scoreA + adjRemA;
+                rawPredB = scoreB + adjRemB;
+                rawPredTotal = rawPredA + rawPredB;
+            }
+
+            // Headlines — round combined total from unrounded sum for consistency!
+            const displayTotal = sport.isHockey
+                ? rawPredTotal.toFixed(1)
+                : String(Math.round(rawPredTotal));
+            const exactTotalText = hasPre
+                ? `${rawPredTotal.toFixed(1)} (Pure: ${rawPureTotal.toFixed(1)})`
+                : `Exact: ${rawPredTotal.toFixed(1)}`;
+
+            els.lcdTitle.textContent = hasPre
+                ? `Blended Final Projection (${Math.round(liveWeight * 100)}% live / ${Math.round((1 - liveWeight) * 100)}% pre-game)`
+                : 'Predicted Final Score (Pure Pace)';
+            els.totalLabel.textContent = hasPre ? 'Blended Total' : 'Projected Total';
+
+            els.predA.textContent = sport.isHockey ? rawPredA.toFixed(1) : String(Math.round(rawPredA));
+            els.predB.textContent = sport.isHockey ? rawPredB.toFixed(1) : String(Math.round(rawPredB));
+            els.predTotal.textContent = displayTotal;
+            els.subA.textContent = `Now: ${scoreA}`;
+            els.subB.textContent = `Now: ${scoreB}`;
+            els.subTotal.textContent = elapsed === 0 && !hasPre ? 'Waiting for elapsed time' : exactTotalText;
+
+            // Uncertainty range
+            const remFraction = clamp(remainingToPlay / totalGameSec, 0, 1);
+            if (remainingToPlay === 0) {
+                els.rangeVal.textContent = 'Final';
+            } else if (elapsed === 0 && !hasPre) {
+                els.rangeVal.textContent = '—';
             } else {
-                remainingToPlay = totalGameDuration - elapsed;
+                const band = sport.isHockey
+                    ? Number((sport.sd * Math.sqrt(remFraction)).toFixed(1))
+                    : Math.round(sport.sd * Math.sqrt(remFraction));
+                const low = Math.max(currentTotal, rawPredTotal - band);
+                const high = rawPredTotal + band;
+                els.rangeVal.textContent = sport.isHockey
+                    ? `${low.toFixed(1)} – ${high.toFixed(1)}`
+                    : `${Math.round(low)} – ${Math.round(high)}`;
             }
 
-            if (remainingToPlay < 0) remainingToPlay = 0;
+            // Live O/U comparison & Required Pace
+            const unitRate = `${sport.unit}/min`;
+            const liveRatePerMin = liveRatePerSec !== null ? liveRatePerSec * 60 : null;
+            const preRatePerMin = preRatePerSec !== null ? preRatePerSec * 60 : null;
+            let reqRatePerMin = null;
+            let edgeLabel = '—';
+            let edgeClass = '';
 
-            const predA = Math.round(scoreA + (rateA * remainingToPlay));
-            const predB = Math.round(scoreB + (rateB * remainingToPlay));
+            if (hasLive) {
+                const needed = liveLineVal - currentTotal;
+                const remMin = remainingToPlay / 60;
+                if (needed <= 0) {
+                    els.neededLabel.textContent = 'To Hit Live O/U';
+                    els.neededVal.textContent = 'Over hit';
+                } else if (remMin <= 0) {
+                    els.neededLabel.textContent = 'To Hit Live O/U';
+                    els.neededVal.textContent = `${needed.toFixed(1)} short`;
+                } else {
+                    reqRatePerMin = needed / remMin;
+                    els.neededLabel.textContent = `Need (${remMin.toFixed(1)}m left)`;
+                    els.neededVal.textContent = `${needed.toFixed(1)} (${reqRatePerMin.toFixed(2)}/m)`;
+                }
 
-            outputs.predA.textContent = predA;
-            outputs.predB.textContent = predB;
-            outputs.predTotal.textContent = predA + predB;
+                const edge = rawPredTotal - liveLineVal;
+                if (Math.abs(edge) < 0.05) {
+                    edgeLabel = 'PUSH';
+                    edgeClass = 'aqua-edge-badge aqua-edge-badge--push';
+                } else if (edge > 0) {
+                    edgeLabel = `+${edge.toFixed(1)} OVER`;
+                    edgeClass = 'aqua-edge-badge aqua-edge-badge--over';
+                } else {
+                    edgeLabel = `${edge.toFixed(1)} UNDER`;
+                    edgeClass = 'aqua-edge-badge aqua-edge-badge--under';
+                }
+                els.edgeVal.innerHTML = '';
+                const badge = document.createElement('span');
+                badge.className = edgeClass;
+                badge.textContent = edgeLabel;
+                els.edgeVal.appendChild(badge);
+            } else {
+                els.neededLabel.textContent = 'To Hit Live O/U';
+                els.neededVal.textContent = 'Enter line';
+                els.edgeVal.textContent = '—';
+            }
 
-            const rate = ((rateA + rateB) * 60).toFixed(2);
-            const label = isOT ? 'current OT period' : 'end of regulation';
-            outputs.info.textContent = `Combined rate: ${rate} pts/min. Prediction for ${label}.`;
+            // Pace bars
+            const maxPace = Math.max(
+                liveRatePerMin || 0,
+                preRatePerMin || 0,
+                reqRatePerMin || 0,
+                sport.isHockey ? 0.15 : 1.0
+            ) * 1.15;
+
+            setBar(els.barLive, els.valLive, liveRatePerMin, maxPace, unitRate);
+            els.rowPre.classList.toggle('aqua-hidden', !hasPre);
+            setBar(els.barPre, els.valPre, preRatePerMin, maxPace, unitRate);
+            els.rowReq.classList.toggle('aqua-hidden', !hasLive || reqRatePerMin === null);
+            setBar(els.barReq, els.valReq, reqRatePerMin, maxPace, unitRate);
+
+            // Script alert
+            if (alertMsg) {
+                els.scriptAlert.textContent = alertMsg;
+                els.scriptAlert.hidden = false;
+            } else {
+                els.scriptAlert.hidden = true;
+            }
+
+            // Footer info line
+            const targetLabel = isOT ? 'end of current OT' : 'end of regulation';
+            const multText = totalMultiplier !== 1 ? ` · Adj: ${Math.round((totalMultiplier - 1) * 100) >= 0 ? '+' : ''}${Math.round((totalMultiplier - 1) * 100)}%` : '';
+            if (elapsed === 0 && !hasPre) {
+                els.info.textContent = 'No time elapsed. Adjust the clock or add a Pre-Game O/U line to begin.';
+            } else if (elapsed === 0 && hasPre) {
+                els.info.textContent = `Pre-game baseline (${preRatePerMin.toFixed(2)} ${unitRate})${multText}. Target: ${targetLabel}.`;
+            } else {
+                els.info.textContent = `Live rate: ${liveRatePerMin.toFixed(2)} ${unitRate} · Margin: ${margin} · ${Math.round(elapsed / 60)}m elapsed${multText}. Target: ${targetLabel}.`;
+            }
+
+            lastSnapshotState = {
+                sport: sport.label,
+                clock: `${periodShort} ${formatClock(minVal, secVal)}`,
+                score: `${scoreA}–${scoreB}`,
+                projected: sport.isHockey ? rawPredTotal.toFixed(1) : `${Math.round(rawPredTotal)} (${rawPredTotal.toFixed(1)})`,
+                liveLine: hasLive ? liveLineVal.toFixed(1) : '—',
+                edge: hasLive ? edgeLabel : '—'
+            };
         }
 
-        inputs.sport.addEventListener('change', () => {
-            updatePeriods();
-            calculate();
-        });
-
-        inputs.overtime.addEventListener('change', () => {
-            updatePeriods();
-            calculate();
-        });
-
-        inputs.period.addEventListener('change', calculate);
-
-        Object.values(inputs).forEach((input) => {
-            if (input !== inputs.sport && input !== inputs.overtime && input !== inputs.period) {
-                input.addEventListener('input', calculate);
-                input.addEventListener('change', calculate);
+        // Snapshot storage helpers
+        function loadSnapshots() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch {
+                return [];
             }
+        }
+
+        function saveSnapshots(list) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 50)));
+            } catch {
+                // Storage unavailable (private mode, etc.)
+            }
+        }
+
+        function renderSnapshots() {
+            const list = loadSnapshots();
+            els.snapBody.innerHTML = '';
+            const hasItems = list.length > 0;
+            els.snapTable.classList.toggle('aqua-hidden', !hasItems);
+            els.snapEmpty.classList.toggle('aqua-hidden', hasItems);
+
+            list.forEach((item, idx) => {
+                const tr = document.createElement('tr');
+                const fields = [
+                    { text: item.saved, cls: 'aqua-table-mono' },
+                    { text: item.sport, cls: '' },
+                    { text: item.clock, cls: 'aqua-table-mono' },
+                    { text: item.score, cls: 'aqua-table-mono' },
+                    { text: item.projected, cls: 'aqua-table-mono' },
+                    { text: item.liveLine, cls: 'aqua-table-mono' },
+                    { text: item.edge, cls: 'aqua-table-mono' }
+                ];
+                fields.forEach(({ text, cls }) => {
+                    const td = document.createElement('td');
+                    if (cls) td.className = cls;
+                    td.textContent = text;
+                    tr.appendChild(td);
+                });
+
+                const delTd = document.createElement('td');
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'aqua-btn aqua-btn--sm';
+                delBtn.textContent = '×';
+                delBtn.setAttribute('aria-label', `Remove snapshot ${item.clock}`);
+                delBtn.addEventListener('click', () => {
+                    const next = loadSnapshots();
+                    next.splice(idx, 1);
+                    saveSnapshots(next);
+                    renderSnapshots();
+                });
+                delTd.appendChild(delBtn);
+                tr.appendChild(delTd);
+
+                els.snapBody.appendChild(tr);
+            });
+        }
+
+        // Event bindings
+        els.sport.addEventListener('change', () => {
+            els.overtime.checked = false;
+            updateSportUI(true);
+            calculate();
         });
 
-        document.getElementById('calc').addEventListener('click', calculate);
+        els.overtime.addEventListener('change', () => {
+            updateSportUI(true);
+            calculate();
+        });
 
-        updatePeriods();
+        els.period.addEventListener('change', calculate);
+        els.gameScript.addEventListener('change', calculate);
+        els.paceAdjust.addEventListener('change', calculate);
+
+        [els.scoreA, els.scoreB, els.minutes, els.seconds, els.pregameLine, els.liveLine].forEach((input) => {
+            input.addEventListener('input', calculate);
+            input.addEventListener('change', calculate);
+        });
+
+        els.calc.addEventListener('click', calculate);
+
+        els.saveSnap.addEventListener('click', () => {
+            calculate();
+            if (!lastSnapshotState) return;
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const list = loadSnapshots();
+            list.unshift({ saved: timeStr, ...lastSnapshotState });
+            saveSnapshots(list);
+            renderSnapshots();
+        });
+
+        els.resetGame.addEventListener('click', () => {
+            els.scoreA.value = '0';
+            els.scoreB.value = '0';
+            els.overtime.checked = false;
+            els.pregameLine.value = '';
+            els.liveLine.value = '';
+            els.gameScript.value = 'auto';
+            els.paceAdjust.value = '1.00';
+            updateSportUI(true);
+            calculate();
+        });
+
+        els.clearSnaps.addEventListener('click', () => {
+            saveSnapshots([]);
+            renderSnapshots();
+        });
+
+        // Init
+        updateSportUI(true);
         calculate();
+        renderSnapshots();
     </script>
 </body>
 

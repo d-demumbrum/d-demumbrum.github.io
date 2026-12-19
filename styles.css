@@ -435,6 +435,11 @@ a:hover {
     margin: 0 auto;
 }
 
+.aqua-content--tool {
+    max-width: 780px;
+    margin: 0 auto;
+}
+
 /* ==========================================================================
    Typography & Section Headings
    ========================================================================== */
@@ -1047,6 +1052,263 @@ a:hover {
     font-family: var(--font-mono);
 }
 
+.aqua-lcd-sub {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: #365c84;
+}
+
+/* Quick-add score button strips */
+.aqua-quick-scores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.aqua-quick-btn {
+    padding: 4px 10px;
+    min-height: 26px;
+    font-size: 11.5px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+}
+
+.aqua-quick-btn--minus {
+    color: #5b2626;
+}
+
+/* Inline validation / help hint */
+.aqua-hint {
+    margin: 6px 0 0 !important;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+}
+
+.aqua-hint--warn {
+    color: #8f4700;
+    font-weight: 600;
+}
+
+/* Action button row */
+.aqua-action-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 10px;
+    align-items: center;
+}
+
+/* LCD Extended Over/Under Metrics */
+.aqua-lcd-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(90, 124, 160, 0.28);
+}
+
+.aqua-lcd-metric {
+    text-align: center;
+    padding: 8px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.36);
+    border: 1px solid rgba(110, 140, 172, 0.28);
+}
+
+.aqua-lcd-metric-val {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: #103258;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Over / Under Edge Badges */
+.aqua-edge-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    border: 1px solid transparent;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.aqua-edge-badge--over {
+    color: #115326;
+    border-color: #4aa366;
+    background: linear-gradient(180deg, #dcf8e5 0%, #b3e8c4 100%);
+}
+
+.aqua-edge-badge--under {
+    color: #143f7d;
+    border-color: #5b8fd4;
+    background: linear-gradient(180deg, #e1efff 0%, #bdd7fb 100%);
+}
+
+.aqua-edge-badge--push {
+    color: #6b4500;
+    border-color: #c99738;
+    background: linear-gradient(180deg, #fff4d6 0%, #f6df9d 100%);
+}
+
+/* LCD Pace Comparison Bars */
+.aqua-pace-panel {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.34);
+    border: 1px solid rgba(110, 140, 172, 0.28);
+}
+
+.aqua-pace-row {
+    display: grid;
+    grid-template-columns: 96px 1fr 78px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    font-size: 11.5px;
+    font-family: var(--font-mono);
+}
+
+.aqua-pace-row:last-child {
+    margin-bottom: 0;
+}
+
+.aqua-pace-label {
+    font-family: var(--font-ui);
+    font-weight: 700;
+    color: #244a72;
+}
+
+.aqua-pace-track {
+    height: 11px;
+    border-radius: var(--radius-pill);
+    background: rgba(20, 48, 82, 0.12);
+    border: 1px solid rgba(76, 108, 142, 0.35);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16);
+    overflow: hidden;
+}
+
+.aqua-pace-fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    transition: width 180ms ease;
+}
+
+.aqua-pace-fill--live {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 55%),
+        linear-gradient(180deg, #5daeff 0%, #1c6ed6 100%);
+}
+
+.aqua-pace-fill--pre {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 55%),
+        linear-gradient(180deg, #98a9be 0%, #5e728b 100%);
+}
+
+.aqua-pace-fill--req {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 55%),
+        linear-gradient(180deg, #63d485 0%, #208c41 100%);
+}
+
+.aqua-pace-val {
+    text-align: right;
+    font-weight: 700;
+    color: #103258;
+    font-variant-numeric: tabular-nums;
+}
+
+/* LCD Script Alert Banner */
+.aqua-lcd-alert {
+    margin-top: 10px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #5c3a00;
+    background: linear-gradient(180deg, #fff8e2 0%, #f5e2ae 100%);
+    border: 1px solid #c99d42;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.aqua-lcd-alert[hidden] {
+    display: none;
+}
+
+/* Classic Mac OS X Striped Data Table (Snapshot Log) */
+.aqua-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-panel);
+    background: #ffffff;
+    box-shadow: inset 0 1px 0 #ffffff;
+}
+
+.aqua-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+}
+
+.aqua-table th {
+    text-align: left;
+    padding: 8px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #2f3b4a;
+    border-bottom: 1px solid var(--rule-strong);
+    background: linear-gradient(180deg, #f6f8fb 0%, #e1e6ed 100%);
+    white-space: nowrap;
+}
+
+.aqua-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #e7ecf2;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.aqua-table tbody tr:nth-child(even) {
+    background: #f3f7fc;
+}
+
+.aqua-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.aqua-table-mono {
+    font-family: var(--font-mono);
+}
+
+.aqua-table-empty {
+    padding: 16px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+}
+
+.aqua-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.aqua-hidden {
+    display: none !important;
+}
+
 /* ==========================================================================
    Footer (Classic understated early-00s apple.com footer)
    ========================================================================== */
@@ -1164,8 +1426,23 @@ a:hover {
         padding: 20px 16px 26px;
     }
 
-    .aqua-grid-2 {
+    .aqua-grid-2,
+    .aqua-grid-3,
+    .aqua-lcd-metrics {
         grid-template-columns: 1fr;
+    }
+
+    .aqua-action-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .aqua-action-row .aqua-btn--primary {
+        grid-column: 1 / -1;
+    }
+
+    .aqua-pace-row {
+        grid-template-columns: 78px 1fr 68px;
+        gap: 6px;
     }
 
     .aqua-lcd-grid {

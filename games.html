@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NEJFXET6VL"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-NEJFXET6VL');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniel DeMumbrum - Games (Survey Feud)</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="aqua-shell">
+        <header class="aqua-global-header">
+            <div class="aqua-menubar">
+                <a class="aqua-brand" href="index.html">
+                    <span class="aqua-orb-logo" aria-hidden="true">DD</span>
+                    <span class="aqua-brand-text">
+                        <span class="aqua-brand-name">Daniel DeMumbrum</span>
+                        <span class="aqua-brand-sub">IT Portfolio &amp; Tools</span>
+                    </span>
+                </a>
+
+                <button class="aqua-btn aqua-btn--sm aqua-menu-toggle" type="button"
+                    data-menu-toggle aria-expanded="false" aria-controls="site-nav">
+                    Menu
+                </button>
+
+                <nav class="aqua-nav-wrap" id="site-nav" aria-label="Primary navigation" data-nav-wrap>
+                    <ul class="aqua-tabs">
+                        <li><a class="aqua-tab-link" href="index.html">Resume</a></li>
+                        <li><a class="aqua-tab-link" href="projects.html">Projects</a></li>
+                        <li><a class="aqua-tab-link" href="media.html">Media</a></li>
+                        <li><a class="aqua-tab-link" href="total.html">Total</a></li>
+                        <li><a class="aqua-tab-link active" aria-current="page" href="games.html">Games</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <div class="aqua-window">
+            <div class="aqua-titlebar">
+                <div class="aqua-traffic-lights" aria-hidden="true">
+                    <span class="aqua-dot aqua-dot--red"></span>
+                    <span class="aqua-dot aqua-dot--yellow"></span>
+                    <span class="aqua-dot aqua-dot--green"></span>
+                </div>
+                <span class="aqua-titlebar-text">Survey Feud.app — Season 16 Edition</span>
+            </div>
+
+            <div class="aqua-hero">
+                <h1>Survey Feud</h1>
+                <p class="aqua-hero-subtitle">Guess the top survey answers before you hit 3 strikes — then share your final score with friends to compare!</p>
+                <div class="aqua-hero-actions">
+                    <span id="bestBadge" class="feud-best-pill aqua-hidden"></span>
+                </div>
+            </div>
+
+            <main class="aqua-content aqua-content--tool" id="main-content">
+                <!-- LOBBY / SETUP SCREEN -->
+                <section id="lobbyScreen" class="aqua-section" aria-label="Game setup">
+                    <div id="challengeBanner" class="aqua-lcd-alert aqua-hidden mb-3"></div>
+
+                    <div class="aqua-calc-group">
+                        <div class="aqua-grid-2">
+                            <div>
+                                <label for="playerName" class="aqua-label">Player Name (Optional)</label>
+                                <input type="text" id="playerName" maxlength="24" placeholder="e.g. Daniel" class="aqua-input">
+                            </div>
+                            <div>
+                                <label for="gameMode" class="aqua-label">Game Mode</label>
+                                <select id="gameMode" class="aqua-select">
+                                    <option value="5">5-Round Match</option>
+                                    <option value="3">3-Round Quick Game</option>
+                                    <option value="1">1-Round Single Board</option>
+                                    <option value="daily">Daily Challenge (Same 5 boards today)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="aqua-grid-2 mt-3">
+                            <div>
+                                <label for="category" class="aqua-label">Survey Board Pool</label>
+                                <select id="category" class="aqua-select">
+                                    <option value="multi">Multi-Answer Mix (4–8 answers · 394 Qs)</option>
+                                    <option value="all">All Surveys (1–8 answers · 426 Qs)</option>
+                                    <option value="1">1-Answer Fast Fire (32 Qs)</option>
+                                    <option value="4">4-Answer Boards (106 Qs)</option>
+                                    <option value="5">5-Answer Boards (83 Qs)</option>
+                                    <option value="6">6-Answer Boards (76 Qs)</option>
+                                    <option value="7">7-Answer Boards (68 Qs)</option>
+                                    <option value="8">8-Answer Boards (61 Qs)</option>
+                                </select>
+                            </div>
+                            <div style="display: flex; align-items: flex-end; padding-bottom: 6px;">
+                                <label class="aqua-checkbox-row" for="soundToggle">
+                                    <input type="checkbox" id="soundToggle" checked>
+                                    <span>Sound Effects (Ding / Buzz)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="startBtn" type="button" class="aqua-btn aqua-btn--primary aqua-btn--lg">
+                        Start Game
+                    </button>
+
+                    <div class="aqua-panel mt-3">
+                        <h4 class="mt-0">How to Play</h4>
+                        <ul class="mb-0">
+                            <li>Type your best guess for the survey question and press <strong>Enter</strong> (or click <strong>Guess</strong>).</li>
+                            <li>You get <strong>3 wrong answer attempts</strong> (strikes) per board. Duplicate guesses never cost a strike.</li>
+                            <li>After finishing all rounds, copy your <strong>score card</strong> or <strong>challenge link</strong> so friends can play the exact same boards and compare scores!</li>
+                            <li><em>Note:</em> Contains authentic Family Feud Season 16 TV survey questions (some PG-13 / cheeky humor).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Recent High Scores on Lobby -->
+                    <div id="lobbyScoresWrap" class="aqua-card mt-3 mb-0 aqua-hidden">
+                        <div class="aqua-card-header">
+                            <h3 class="aqua-card-title">Your Recent Scores</h3>
+                            <button id="clearHistoryBtn" type="button" class="aqua-btn aqua-btn--sm">Clear</button>
+                        </div>
+                        <div class="aqua-card-body">
+                            <div class="aqua-table-wrap">
+                                <table class="aqua-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Player</th>
+                                            <th>Mode</th>
+                                            <th>Score</th>
+                                            <th>%</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="lobbyScoresBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ACTIVE GAME SCREEN -->
+                <section id="playScreen" class="aqua-section aqua-hidden" aria-label="Active game board">
+                    <div class="feud-status-bar">
+                        <div class="aqua-lcd-metric">
+                            <span class="aqua-lcd-label">Round</span>
+                            <span id="roundStatus" class="aqua-lcd-metric-val">1 / 5</span>
+                        </div>
+                        <div class="aqua-lcd-metric">
+                            <span class="aqua-lcd-label">Board Pts</span>
+                            <span id="boardScore" class="aqua-lcd-metric-val">0</span>
+                        </div>
+                        <div class="aqua-lcd-metric">
+                            <span class="aqua-lcd-label">Total Score</span>
+                            <span id="totalScore" class="aqua-lcd-metric-val">0</span>
+                        </div>
+                        <div class="aqua-lcd-metric">
+                            <span class="aqua-lcd-label">Strikes</span>
+                            <div class="feud-strikes" id="strikesDisplay" aria-label="Strikes: 0 of 3">
+                                <span class="feud-strike-box" data-strike="1">X</span>
+                                <span class="feud-strike-box" data-strike="2">X</span>
+                                <span class="feud-strike-box" data-strike="3">X</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feud-question-card">
+                        <span id="surveyBadge" class="feud-survey-badge aqua-hidden"></span>
+                        <h2 id="questionText" class="feud-question-text"></h2>
+                    </div>
+
+                    <div class="feud-board-frame">
+                        <div id="boardGrid" class="feud-board-grid"></div>
+                        <div id="strikeOverlay" class="feud-strike-overlay" aria-hidden="true">
+                            <span id="strikeStamp" class="feud-strike-stamp">X</span>
+                        </div>
+                    </div>
+
+                    <form id="guessForm" class="aqua-calc-group mb-0" autocomplete="off">
+                        <label for="guessInput" class="aqua-label">Your Answer</label>
+                        <div class="feud-guess-row">
+                            <input type="text" id="guessInput" placeholder="Type an answer and press Enter..." class="aqua-input">
+                            <button id="guessBtn" type="submit" class="aqua-btn aqua-btn--primary">Guess</button>
+                            <button id="revealBtn" type="button" class="aqua-btn">Reveal Board</button>
+                        </div>
+                        <p id="feedback" class="feud-feedback" aria-live="polite"></p>
+                    </form>
+
+                    <div id="roundBanner" class="feud-round-banner aqua-hidden">
+                        <span id="roundSummaryText"></span>
+                        <button id="nextRoundBtn" type="button" class="aqua-btn aqua-btn--primary">Next Round &rsaquo;</button>
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <button id="quitBtn" type="button" class="aqua-btn aqua-btn--sm">Back to Lobby</button>
+                    </div>
+                </section>
+
+                <!-- FINAL RESULTS & SHARE SCREEN -->
+                <section id="resultScreen" class="aqua-section aqua-hidden" aria-label="Final score and sharing">
+                    <div class="aqua-lcd">
+                        <h2 class="aqua-lcd-title" id="resultTitle">Final Score</h2>
+                        <div class="aqua-lcd-grid">
+                            <div class="aqua-lcd-cell aqua-lcd-cell--total">
+                                <span class="aqua-lcd-label">Your Score</span>
+                                <span id="finalScore" class="aqua-lcd-value">0</span>
+                            </div>
+                            <div class="aqua-lcd-cell">
+                                <span class="aqua-lcd-label">Max Possible</span>
+                                <span id="finalMax" class="aqua-lcd-value">0</span>
+                            </div>
+                            <div class="aqua-lcd-cell">
+                                <span class="aqua-lcd-label">Accuracy</span>
+                                <span id="finalPct" class="aqua-lcd-value">0%</span>
+                            </div>
+                        </div>
+                        <p id="resultSub" class="aqua-lcd-info"></p>
+                    </div>
+
+                    <div class="aqua-calc-group mt-3">
+                        <label for="shareText" class="aqua-label">Shareable Score Card</label>
+                        <textarea id="shareText" class="feud-share-box" readonly></textarea>
+                        <div class="feud-share-actions">
+                            <button id="copyScoreBtn" type="button" class="aqua-btn aqua-btn--primary">Copy Score</button>
+                            <button id="copyLinkBtn" type="button" class="aqua-btn">Copy Challenge Link</button>
+                            <button id="nativeShareBtn" type="button" class="aqua-btn aqua-hidden">Share…</button>
+                        </div>
+                        <p id="shareFeedback" class="feud-feedback" aria-live="polite"></p>
+                    </div>
+
+                    <div class="aqua-card">
+                        <div class="aqua-card-header">
+                            <h3 class="aqua-card-title">Round-by-Round Recap</h3>
+                        </div>
+                        <div class="aqua-card-body">
+                            <div class="aqua-table-wrap">
+                                <table class="aqua-table">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Question</th>
+                                            <th>Found</th>
+                                            <th>Strikes</th>
+                                            <th>Points</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recapBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feud-share-actions">
+                        <button id="playAgainBtn" type="button" class="aqua-btn aqua-btn--primary">Play New Game</button>
+                        <button id="replaySeedBtn" type="button" class="aqua-btn">Replay Same Boards</button>
+                        <button id="backLobbyBtn" type="button" class="aqua-btn">Change Settings</button>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <footer class="aqua-footer">
+            <div class="aqua-footer-links">
+                <a href="mailto:demumbrum@live.com">demumbrum@live.com</a>
+                <span class="aqua-footer-sep" aria-hidden="true">|</span>
+                <a href="https://www.linkedin.com/in/daniel-demumbrum-b523322ba" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+                <span class="aqua-footer-sep" aria-hidden="true">|</span>
+                <a href="total.html">Sports Total Predictor</a>
+                <span class="aqua-footer-sep" aria-hidden="true">|</span>
+                <a href="games.html">Games</a>
+            </div>
+            <p class="aqua-footer-copy">demumbrum.xyz — Resume · Projects · Media · Total · Games</p>
+        </footer>
+    </div>
+
+    <script src="feud-data.js"></script>
+    <script src="site.js"></script>
+    <script>
+        (() => {
+            const STORAGE_SCORES = 'dd_feud_scores_v1';
+            const STORAGE_PREFS = 'dd_feud_prefs_v1';
+            const MAX_STRIKES = 3;
+
+            const els = {
+                bestBadge: document.getElementById('bestBadge'),
+                challengeBanner: document.getElementById('challengeBanner'),
+                lobbyScreen: document.getElementById('lobbyScreen'),
+                playScreen: document.getElementById('playScreen'),
+                resultScreen: document.getElementById('resultScreen'),
+                playerName: document.getElementById('playerName'),
+                gameMode: document.getElementById('gameMode'),
+                category: document.getElementById('category'),
+                soundToggle: document.getElementById('soundToggle'),
+                startBtn: document.getElementById('startBtn'),
+                lobbyScoresWrap: document.getElementById('lobbyScoresWrap'),
+                lobbyScoresBody: document.getElementById('lobbyScoresBody'),
+                clearHistoryBtn: document.getElementById('clearHistoryBtn'),
+                roundStatus: document.getElementById('roundStatus'),
+                boardScore: document.getElementById('boardScore'),
+                totalScore: document.getElementById('totalScore'),
+                strikesDisplay: document.getElementById('strikesDisplay'),
+                surveyBadge: document.getElementById('surveyBadge'),
+                questionText: document.getElementById('questionText'),
+                boardGrid: document.getElementById('boardGrid'),
+                strikeOverlay: document.getElementById('strikeOverlay'),
+                strikeStamp: document.getElementById('strikeStamp'),
+                guessForm: document.getElementById('guessForm'),
+                guessInput: document.getElementById('guessInput'),
+                guessBtn: document.getElementById('guessBtn'),
+                revealBtn: document.getElementById('revealBtn'),
+                feedback: document.getElementById('feedback'),
+                roundBanner: document.getElementById('roundBanner'),
+                roundSummaryText: document.getElementById('roundSummaryText'),
+                nextRoundBtn: document.getElementById('nextRoundBtn'),
+                quitBtn: document.getElementById('quitBtn'),
+                resultTitle: document.getElementById('resultTitle'),
+                finalScore: document.getElementById('finalScore'),
+                finalMax: document.getElementById('finalMax'),
+                finalPct: document.getElementById('finalPct'),
+                resultSub: document.getElementById('resultSub'),
+                shareText: document.getElementById('shareText'),
+                copyScoreBtn: document.getElementById('copyScoreBtn'),
+                copyLinkBtn: document.getElementById('copyLinkBtn'),
+                nativeShareBtn: document.getElementById('nativeShareBtn'),
+                shareFeedback: document.getElementById('shareFeedback'),
+                recapBody: document.getElementById('recapBody'),
+                playAgainBtn: document.getElementById('playAgainBtn'),
+                replaySeedBtn: document.getElementById('replaySeedBtn'),
+                backLobbyBtn: document.getElementById('backLobbyBtn')
+            };
+
+            const STOP_WORDS = new Set([
+                'a', 'an', 'the', 'my', 'his', 'her', 'their', 'our', 'your', 'its',
+                'it', 'em', 'to', 'of', 'on', 'in', 'for', 'at', 'with', 'from', 'by'
+            ]);
+
+            const SPECIAL_ALIASES = {
+                '$$$': ['money', 'cash', 'dollars', 'bucks', 'finances'],
+                'w/': ['with'],
+                'b/c': ['because'],
+                '&': ['and'],
+                '#': ['number'],
+                'tp': ['toilet paper', 'tissue'],
+                'tv': ['television'],
+                'bo': ['body odor'],
+                'id': ['identification', 'license'],
+                'duds': ['clothes', 'clothing'],
+                'whiz': ['pee', 'urinate'],
+                'doody': ['poop', 'poo'],
+                'doo': ['poop', 'poo'],
+                'deuce': ['poop', 'poo'],
+                'poo': ['poop'],
+                'pot': ['weed', 'marijuana'],
+                'boo': ['partner', 'boyfriend', 'girlfriend', 'spouse'],
+                'mate': ['spouse', 'partner', 'husband', 'wife'],
+                'hubby': ['husband'],
+                'granny': ['grandma', 'grandmother'],
+                'gramps': ['grandpa', 'grandfather'],
+                'ma': ['mom', 'mother'],
+                'pa': ['dad', 'father'],
+                'mag': ['magazine'],
+                'mags': ['magazines'],
+                'pic': ['picture', 'photo'],
+                'pics': ['pictures', 'photos'],
+                'vacay': ['vacation'],
+                'booze': ['alcohol', 'liquor', 'beer', 'drinks']
+            };
+
+            let state = null;
+            let strikeTimer = null;
+            let audioCtx = null;
+            let sharedSeedParam = null;
+
+            /* ---------- Audio Effects (Web Audio API, no external files) ---------- */
+            function playSound(type) {
+                if (!els.soundToggle.checked) return;
+                try {
+                    const AudioCtor = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtor) return;
+                    if (!audioCtx) audioCtx = new AudioCtor();
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+                    const now = audioCtx.currentTime;
+
+                    if (type === 'ding') {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(880, now);
+                        osc.frequency.exponentialRampToValueAtTime(1320, now + 0.08);
+                        gain.gain.setValueAtTime(0.18, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.38);
+                    } else if (type === 'buzz') {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(135, now);
+                        osc.frequency.linearRampToValueAtTime(110, now + 0.32);
+                        gain.gain.setValueAtTime(0.14, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.38);
+                    } else if (type === 'clear') {
+                        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+                            const osc = audioCtx.createOscillator();
+                            const gain = audioCtx.createGain();
+                            osc.type = 'triangle';
+                            osc.frequency.setValueAtTime(freq, now + i * 0.09);
+                            gain.gain.setValueAtTime(0.14, now + i * 0.09);
+                            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.45);
+                            osc.connect(gain);
+                            gain.connect(audioCtx.destination);
+                            osc.start(now + i * 0.09);
+                            osc.stop(now + i * 0.09 + 0.46);
+                        });
+                    }
+                } catch {
+                    // Ignore audio failures silently
+                }
+            }
+
+            /* ---------- Seeded PRNG for Shareable & Daily Challenges ---------- */
+            function hashSeed(str) {
+                let h = 2166136261 >>> 0;
+                for (let i = 0; i < str.length; i++) {
+                    h ^= str.charCodeAt(i);
+                    h = Math.imul(h, 16777619);
+                }
+                return h >>> 0;
+            }
+
+            function mulberry32(a) {
+                return () => {
+                    a |= 0;
+                    a = (a + 0x6D2B79F5) | 0;
+                    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+                    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+                    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+                };
+            }
+
+            function todayKey() {
+                const d = new Date();
+                const y = d.getFullYear();
+                const m = String(d.getMonth() + 1).padStart(2, '0');
+                const day = String(d.getDate()).padStart(2, '0');
+                return `${y}-${m}-${day}`;
+            }
+
+            function randomSeed() {
+                return Math.random().toString(36).slice(2, 8).toUpperCase();
+            }
+
+            function buildPool(category) {
+                const data = window.FEUD_DATA || {};
+                const keys = category === 'multi'
+                    ? ['4', '5', '6', '7', '8']
+                    : category === 'all'
+                        ? ['1', '4', '5', '6', '7', '8']
+                        : [category];
+                const pool = [];
+                keys.forEach((k) => {
+                    (data[k] || []).forEach((row, idx) => {
+                        pool.push({
+                            id: `${k}-${idx}`,
+                            size: Number(k),
+                            group: row[0],
+                            question: row[1],
+                            totalPts: row[2],
+                            answers: row[3].map(([text, pts]) => ({ text, pts }))
+                        });
+                    });
+                });
+                return pool;
+            }
+
+            function pickRounds(pool, count, seedStr) {
+                const rng = mulberry32(hashSeed(seedStr));
+                const copy = pool.slice();
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(rng() * (i + 1));
+                    const tmp = copy[i];
+                    copy[i] = copy[j];
+                    copy[j] = tmp;
+                }
+                return copy.slice(0, Math.min(count, copy.length));
+            }
+
+            /* ---------- Smart Fuzzy Answer Matching ---------- */
+            function normalizeText(str) {
+                return str
+                    .toLowerCase()
+                    .replace(/\$\$\$/g, ' money ')
+                    .replace(/\$/g, ' money ')
+                    .replace(/&/g, ' and ')
+                    .replace(/\bw\//g, ' with ')
+                    .replace(/\bopen'g\b/g, 'opening')
+                    .replace(/\bchew'g\b/g, 'chewing')
+                    .replace(/\beat'g\b/g, 'eating')
+                    .replace(/\bfeel'g\b/g, 'feeling')
+                    .replace(/\bbuck'g\b/g, 'bucking')
+                    .replace(/\btalk'g\b/g, 'talking')
+                    .replace(/\bclean'g\b/g, 'cleaning')
+                    .replace(/\bdress'g\b/g, 'dressing')
+                    .replace(/\bwalk'g\b/g, 'walking')
+                    .replace(/\bmeas'ments\b/g, 'measurements')
+                    .replace(/\bcheat'g\b/g, 'cheating')
+                    .replace(/\brestr't\b/g, 'restaurant')
+                    .replace(/\binstrum't\b/g, 'instrument')
+                    .replace(/['"`’“”.,!?()[\]:;]/g, '')
+                    .replace(/[-_]/g, ' ')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+            }
+
+            function stemWord(w) {
+                if (w.length > 4 && w.endsWith('ies')) return w.slice(0, -3) + 'y';
+                if (w.length > 5 && w.endsWith('ing')) return w.slice(0, -3);
+                if (w.length > 4 && w.endsWith('es')) return w.slice(0, -2);
+                if (w.length > 3 && w.endsWith('s') && !w.endsWith('ss')) return w.slice(0, -1);
+                return w;
+            }
+
+            function contentTokens(str) {
+                const raw = normalizeText(str).split(' ').filter(Boolean);
+                const filtered = raw.filter((t) => !STOP_WORDS.has(t));
+                return (filtered.length > 0 ? filtered : raw).map(stemWord);
+            }
+
+            function levenshtein(a, b) {
+                if (a === b) return 0;
+                const m = a.length;
+                const n = b.length;
+                if (m === 0) return n;
+                if (n === 0) return m;
+                const prev = new Array(n + 1);
+                const curr = new Array(n + 1);
+                for (let j = 0; j <= n; j++) prev[j] = j;
+                for (let i = 1; i <= m; i++) {
+                    curr[0] = i;
+                    for (let j = 1; j <= n; j++) {
+                        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+                        curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+                    }
+                    for (let j = 0; j <= n; j++) prev[j] = curr[j];
+                }
+                return prev[n];
+            }
+
+            function wordMatch(guessTok, targetTok) {
+                if (guessTok === targetTok) return true;
+                if (guessTok.length < 3 || targetTok.length < 3) return false;
+                const maxLen = Math.max(guessTok.length, targetTok.length);
+                const dist = levenshtein(guessTok, targetTok);
+                if (maxLen >= 7) return dist <= 2;
+                if (maxLen >= 4) return dist <= 1;
+                return false;
+            }
+
+            function buildCandidates(answerText) {
+                const parts = answerText.split('/').map((p) => p.trim()).filter(Boolean);
+                const variants = new Set([answerText]);
+                parts.forEach((p) => variants.add(p));
+
+                // Expand known shorthand aliases
+                parts.forEach((p) => {
+                    const low = p.toLowerCase().replace(/[^a-z0-9$' ]/g, '').trim();
+                    Object.keys(SPECIAL_ALIASES).forEach((key) => {
+                        if (low === key || low.split(/\s+/).includes(key)) {
+                            SPECIAL_ALIASES[key].forEach((alias) => variants.add(alias));
+                        }
+                    });
+                });
+                return Array.from(variants);
+            }
+
+            function findMatchingAnswer(guess, answers) {
+                const normGuess = normalizeText(guess);
+                if (!normGuess) return -1;
+                const guessTokens = contentTokens(guess);
+                if (guessTokens.length === 0) return -1;
+                const guessJoined = guessTokens.join('');
+
+                let bestIdx = -1;
+                let bestScore = 0;
+
+                answers.forEach((ans, idx) => {
+                    const candidates = buildCandidates(ans.text);
+                    for (const cand of candidates) {
+                        const normCand = normalizeText(cand);
+                        if (!normCand) continue;
+                        if (normGuess === normCand) {
+                            bestIdx = idx;
+                            bestScore = 100;
+                            return;
+                        }
+                        const candTokens = contentTokens(cand);
+                        const candJoined = candTokens.join('');
+
+                        // Exact stemmed/compacted phrase match (e.g. "hula hoop" == "hulahoop")
+                        if (guessJoined === candJoined && guessJoined.length >= 2) {
+                            if (95 > bestScore) { bestScore = 95; bestIdx = idx; }
+                            continue;
+                        }
+
+                        // Whole-phrase fuzzy match for short single-concept answers
+                        if (candTokens.length === 1 && guessTokens.length === 1) {
+                            if (wordMatch(guessTokens[0], candTokens[0])) {
+                                if (90 > bestScore) { bestScore = 90; bestIdx = idx; }
+                            }
+                            continue;
+                        }
+
+                        // Every guess token matches a token in candidate (e.g. "phone" -> "the phone", "kite" -> "fly a kite")
+                        const matchedGuess = guessTokens.filter((gt) =>
+                            candTokens.some((ct) => wordMatch(gt, ct))
+                        ).length;
+                        const matchedCand = candTokens.filter((ct) =>
+                            guessTokens.some((gt) => wordMatch(gt, ct))
+                        ).length;
+
+                        if (matchedGuess === guessTokens.length && matchedGuess >= 1) {
+                            // Require meaningful token length if single word matching multi-word
+                            if (guessTokens.length === 1 && guessTokens[0].length < 3) continue;
+                            const score = 60 + (matchedCand / candTokens.length) * 25;
+                            if (score > bestScore) { bestScore = score; bestIdx = idx; }
+                        } else if (candTokens.length > 0 && matchedCand === candTokens.length) {
+                            const score = 55 + (matchedGuess / guessTokens.length) * 20;
+                            if (score > bestScore) { bestScore = score; bestIdx = idx; }
+                        }
+                    }
+                });
+
+                return bestScore >= 55 ? bestIdx : -1;
+            }
+
+            /* ---------- Storage Helpers ---------- */
+            function readStorage(key, fallback) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch {
+                    return fallback;
+                }
+            }
+
+            function writeStorage(key, value) {
+                try {
+                    localStorage.setItem(key, JSON.stringify(value));
+                } catch {
+                    // Ignore storage failures
+                }
+            }
+
+            function renderLobbyScores() {
+                const list = readStorage(STORAGE_SCORES, []);
+                const hasItems = Array.isArray(list) && list.length > 0;
+                els.lobbyScoresWrap.classList.toggle('aqua-hidden', !hasItems);
+                els.bestBadge.classList.toggle('aqua-hidden', !hasItems);
+
+                if (!hasItems) return;
+
+                const best = list.reduce((acc, item) => (item.score > acc.score ? item : acc), list[0]);
+                els.bestBadge.textContent = `Personal Best: ${best.score} pts (${best.pct}%)`;
+
+                els.lobbyScoresBody.innerHTML = '';
+                list.slice(0, 8).forEach((item) => {
+                    const tr = document.createElement('tr');
+                    [item.date, item.player || 'Player', item.modeLabel, `${item.score} / ${item.max}`, `${item.pct}%`].forEach((val, i) => {
+                        const td = document.createElement('td');
+                        if (i >= 3) td.className = 'aqua-table-mono';
+                        td.textContent = val;
+                        tr.appendChild(td);
+                    });
+                    els.lobbyScoresBody.appendChild(tr);
+                });
+            }
+
+            /* ---------- Game Lifecycle ---------- */
+            function showScreen(name) {
+                els.lobbyScreen.classList.toggle('aqua-hidden', name !== 'lobby');
+                els.playScreen.classList.toggle('aqua-hidden', name !== 'play');
+                els.resultScreen.classList.toggle('aqua-hidden', name !== 'result');
+            }
+
+            function startGame(forcedSeed) {
+                const mode = els.gameMode.value;
+                const category = els.category.value;
+                const isDaily = mode === 'daily';
+                const roundCount = isDaily ? 5 : Number(mode);
+                const pool = buildPool(category);
+                if (pool.length === 0) return;
+
+                const seed = forcedSeed || (isDaily ? `DAILY-${todayKey()}` : randomSeed());
+                const rounds = pickRounds(pool, roundCount, `${seed}-${category}-${roundCount}`);
+
+                // Save prefs
+                writeStorage(STORAGE_PREFS, {
+                    name: els.playerName.value.trim(),
+                    sound: els.soundToggle.checked
+                });
+
+                state = {
+                    player: els.playerName.value.trim() || 'Player',
+                    mode,
+                    category,
+                    isDaily,
+                    seed,
+                    rounds,
+                    roundIdx: 0,
+                    totalScore: 0,
+                    maxPossible: 0,
+                    results: [],
+                    current: null
+                };
+
+                showScreen('play');
+                loadRound(0);
+            }
+
+            function loadRound(idx) {
+                const q = state.rounds[idx];
+                state.roundIdx = idx;
+                state.current = {
+                    q,
+                    revealed: q.answers.map(() => false),
+                    missed: q.answers.map(() => false),
+                    strikes: 0,
+                    boardScore: 0,
+                    over: false
+                };
+
+                els.roundStatus.textContent = `${idx + 1} / ${state.rounds.length}`;
+                els.boardScore.textContent = '0';
+                els.totalScore.textContent = String(state.totalScore);
+                updateStrikesUI(0);
+
+                if (q.group) {
+                    els.surveyBadge.textContent = q.group;
+                    els.surveyBadge.classList.remove('aqua-hidden');
+                } else {
+                    els.surveyBadge.classList.add('aqua-hidden');
+                }
+                els.questionText.textContent = q.question;
+
+                els.boardGrid.classList.toggle('feud-board-grid--single', q.answers.length === 1);
+                renderBoard();
+
+                els.guessInput.value = '';
+                els.guessInput.disabled = false;
+                els.guessBtn.disabled = false;
+                els.revealBtn.disabled = false;
+                els.roundBanner.classList.add('aqua-hidden');
+                setFeedback('', '');
+                els.guessInput.focus();
+            }
+
+            function renderBoard() {
+                const { q, revealed, missed } = state.current;
+                els.boardGrid.innerHTML = '';
+                q.answers.forEach((ans, i) => {
+                    const tile = document.createElement('div');
+                    if (revealed[i]) {
+                        tile.className = 'feud-tile feud-tile--revealed';
+                        const rank = document.createElement('span');
+                        rank.className = 'feud-tile-rank';
+                        rank.textContent = String(i + 1);
+                        const label = document.createElement('span');
+                        label.className = 'feud-tile-answer';
+                        label.textContent = ans.text;
+                        const pts = document.createElement('span');
+                        pts.className = 'feud-tile-pts';
+                        pts.textContent = String(ans.pts);
+                        tile.appendChild(rank);
+                        tile.appendChild(label);
+                        tile.appendChild(pts);
+                    } else if (missed[i]) {
+                        tile.className = 'feud-tile feud-tile--missed';
+                        const rank = document.createElement('span');
+                        rank.className = 'feud-tile-rank';
+                        rank.textContent = String(i + 1);
+                        const label = document.createElement('span');
+                        label.className = 'feud-tile-answer';
+                        label.textContent = ans.text;
+                        const pts = document.createElement('span');
+                        pts.className = 'feud-tile-pts';
+                        pts.textContent = String(ans.pts);
+                        tile.appendChild(rank);
+                        tile.appendChild(label);
+                        tile.appendChild(pts);
+                    } else {
+                        tile.className = 'feud-tile feud-tile--hidden';
+                        const num = document.createElement('span');
+                        num.className = 'feud-tile-num';
+                        num.textContent = String(i + 1);
+                        tile.appendChild(num);
+                    }
+                    els.boardGrid.appendChild(tile);
+                });
+            }
+
+            function updateStrikesUI(count) {
+                els.strikesDisplay.setAttribute('aria-label', `Strikes: ${count} of ${MAX_STRIKES}`);
+                els.strikesDisplay.querySelectorAll('.feud-strike-box').forEach((box) => {
+                    const n = Number(box.getAttribute('data-strike'));
+                    box.classList.toggle('is-hit', n <= count);
+                });
+            }
+
+            function flashStrike(count) {
+                if (strikeTimer) clearTimeout(strikeTimer);
+                els.strikeStamp.textContent = 'X'.repeat(count);
+                els.strikeOverlay.classList.add('is-visible');
+                strikeTimer = setTimeout(() => {
+                    els.strikeOverlay.classList.remove('is-visible');
+                }, 780);
+            }
+
+            function setFeedback(text, kind) {
+                els.feedback.textContent = text;
+                els.feedback.className = 'feud-feedback';
+                if (kind) els.feedback.classList.add(`feud-feedback--${kind}`);
+            }
+
+            function finishRound(reason) {
+                const cur = state.current;
+                if (cur.over) return;
+                cur.over = true;
+
+                // Reveal missed answers in silver
+                cur.q.answers.forEach((_, i) => {
+                    if (!cur.revealed[i]) cur.missed[i] = true;
+                });
+                renderBoard();
+
+                const boardMax = cur.q.answers.reduce((sum, a) => sum + a.pts, 0);
+                const foundCount = cur.revealed.filter(Boolean).length;
+                state.totalScore += cur.boardScore;
+                state.maxPossible += boardMax;
+                els.totalScore.textContent = String(state.totalScore);
+
+                state.results.push({
+                    question: cur.q.question,
+                    found: foundCount,
+                    totalAnswers: cur.q.answers.length,
+                    strikes: cur.strikes,
+                    points: cur.boardScore,
+                    maxPoints: boardMax,
+                    emojiRow: cur.revealed.map((r) => (r ? '🟩' : '⬛')).join(''),
+                    cleared: reason === 'cleared'
+                });
+
+                els.guessInput.disabled = true;
+                els.guessBtn.disabled = true;
+                els.revealBtn.disabled = true;
+
+                const isLast = state.roundIdx >= state.rounds.length - 1;
+                if (reason === 'cleared') {
+                    playSound('clear');
+                    els.roundSummaryText.textContent = `Board cleared! +${cur.boardScore} / ${boardMax} pts`;
+                } else if (reason === 'strikes') {
+                    els.roundSummaryText.textContent = `3 strikes! You earned ${cur.boardScore} / ${boardMax} pts (${foundCount}/${cur.q.answers.length} found).`;
+                } else {
+                    els.roundSummaryText.textContent = `Board revealed — you earned ${cur.boardScore} / ${boardMax} pts (${foundCount}/${cur.q.answers.length} found).`;
+                }
+
+                els.nextRoundBtn.textContent = isLast ? 'See Final Score ›' : 'Next Round ›';
+                els.roundBanner.classList.remove('aqua-hidden');
+                els.nextRoundBtn.focus();
+            }
+
+            function handleGuess(e) {
+                e.preventDefault();
+                const cur = state && state.current;
+                if (!cur || cur.over) return;
+
+                const guess = els.guessInput.value.trim();
+                if (!guess) {
+                    setFeedback('Type an answer first!', 'warn');
+                    return;
+                }
+
+                const matchIdx = findMatchingAnswer(guess, cur.q.answers);
+                els.guessInput.value = '';
+
+                if (matchIdx >= 0) {
+                    if (cur.revealed[matchIdx]) {
+                        setFeedback(`"${cur.q.answers[matchIdx].text}" is already on the board!`, 'warn');
+                        return;
+                    }
+                    cur.revealed[matchIdx] = true;
+                    const ans = cur.q.answers[matchIdx];
+                    cur.boardScore += ans.pts;
+                    els.boardScore.textContent = String(cur.boardScore);
+                    els.totalScore.textContent = String(state.totalScore + cur.boardScore);
+                    renderBoard();
+                    setFeedback(`Survey says: ${ans.text} (+${ans.pts} pts)!`, 'good');
+
+                    const allFound = cur.revealed.every(Boolean);
+                    if (allFound) {
+                        finishRound('cleared');
+                    } else {
+                        playSound('ding');
+                        els.guessInput.focus();
+                    }
+                } else {
+                    cur.strikes += 1;
+                    updateStrikesUI(cur.strikes);
+                    playSound('buzz');
+                    flashStrike(cur.strikes);
+                    const left = MAX_STRIKES - cur.strikes;
+                    if (cur.strikes >= MAX_STRIKES) {
+                        setFeedback(`Strike 3! "${guess}" wasn't on the board.`, 'bad');
+                        finishRound('strikes');
+                    } else {
+                        setFeedback(`Strike ${cur.strikes}! "${guess}" wasn't on the board (${left} left).`, 'bad');
+                        els.guessInput.focus();
+                    }
+                }
+            }
+
+            function buildShareUrl() {
+                const url = new URL(window.location.href);
+                url.search = '';
+                url.searchParams.set('seed', state.seed);
+                url.searchParams.set('mode', state.mode);
+                url.searchParams.set('cat', state.category);
+                return url.toString();
+            }
+
+            function showResults() {
+                const pct = state.maxPossible > 0
+                    ? Math.round((state.totalScore / state.maxPossible) * 100)
+                    : 0;
+                const modeLabel = state.isDaily
+                    ? `Daily ${todayKey()}`
+                    : `${state.rounds.length}-Round (${state.seed})`;
+
+                els.resultTitle.textContent = `Final Score — ${state.player}`;
+                els.finalScore.textContent = String(state.totalScore);
+                els.finalMax.textContent = String(state.maxPossible);
+                els.finalPct.textContent = `${pct}%`;
+
+                const clearedCount = state.results.filter((r) => r.cleared).length;
+                els.resultSub.textContent = `${modeLabel} · Cleared ${clearedCount}/${state.results.length} boards`;
+
+                // Save score to local history
+                const history = readStorage(STORAGE_SCORES, []);
+                history.unshift({
+                    date: todayKey(),
+                    player: state.player,
+                    modeLabel: state.isDaily ? 'Daily' : `${state.rounds.length}R`,
+                    score: state.totalScore,
+                    max: state.maxPossible,
+                    pct
+                });
+                writeStorage(STORAGE_SCORES, history.slice(0, 20));
+                renderLobbyScores();
+
+                // Build shareable score card
+                const shareUrl = buildShareUrl();
+                const lines = [
+                    `Survey Feud (${modeLabel}) — ${state.player}`,
+                    `Score: ${state.totalScore} / ${state.maxPossible} pts (${pct}%)`,
+                    ''
+                ];
+                state.results.forEach((r, i) => {
+                    const mark = r.cleared ? '✅' : '❌'.repeat(Math.max(1, r.strikes));
+                    lines.push(`R${i + 1}: ${r.emojiRow} (${r.points}/${r.maxPoints}) ${mark}`);
+                });
+                lines.push('');
+                lines.push(`Play the same boards: ${shareUrl}`);
+                els.shareText.value = lines.join('\n');
+                els.shareFeedback.textContent = '';
+                els.nativeShareBtn.classList.toggle('aqua-hidden', typeof navigator.share !== 'function');
+
+                // Recap table
+                els.recapBody.innerHTML = '';
+                state.results.forEach((r, i) => {
+                    const tr = document.createElement('tr');
+                    [
+                        String(i + 1),
+                        r.question.length > 52 ? `${r.question.slice(0, 49)}…` : r.question,
+                        `${r.found}/${r.totalAnswers}`,
+                        r.strikes === 0 ? '—' : 'X'.repeat(r.strikes),
+                        `${r.points}/${r.maxPoints}`
+                    ].forEach((val, col) => {
+                        const td = document.createElement('td');
+                        if (col === 0 || col >= 2) td.className = 'aqua-table-mono';
+                        td.textContent = val;
+                        tr.appendChild(td);
+                    });
+                    els.recapBody.appendChild(tr);
+                });
+
+                showScreen('result');
+            }
+
+            async function copyText(text, successMsg) {
+                try {
+                    if (navigator.clipboard && window.isSecureContext) {
+                        await navigator.clipboard.writeText(text);
+                    } else {
+                        const ta = document.createElement('textarea');
+                        ta.value = text;
+                        ta.style.position = 'fixed';
+                        ta.style.left = '-9999px';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(ta);
+                    }
+                    els.shareFeedback.textContent = successMsg;
+                    els.shareFeedback.className = 'feud-feedback feud-feedback--good';
+                } catch {
+                    els.shareFeedback.textContent = 'Select the box above and press Ctrl+C / Cmd+C to copy.';
+                    els.shareFeedback.className = 'feud-feedback feud-feedback--warn';
+                }
+            }
+
+            /* ---------- Bindings & URL Seed Hydration ---------- */
+            const prefs = readStorage(STORAGE_PREFS, {});
+            if (prefs.name) els.playerName.value = prefs.name;
+            if (typeof prefs.sound === 'boolean') els.soundToggle.checked = prefs.sound;
+
+            const params = new URLSearchParams(window.location.search);
+            const urlSeed = params.get('seed');
+            const urlMode = params.get('mode');
+            const urlCat = params.get('cat');
+            if (urlSeed) {
+                sharedSeedParam = urlSeed;
+                if (urlMode && ['1', '3', '5', 'daily'].includes(urlMode)) els.gameMode.value = urlMode;
+                if (urlCat && ['multi', 'all', '1', '4', '5', '6', '7', '8'].includes(urlCat)) els.category.value = urlCat;
+                els.challengeBanner.textContent = `Shared challenge loaded (seed: ${urlSeed})! Click Start Game to play the exact same boards and compare scores.`;
+                els.challengeBanner.classList.remove('aqua-hidden');
+            }
+
+            renderLobbyScores();
+
+            els.startBtn.addEventListener('click', () => {
+                startGame(sharedSeedParam || undefined);
+                sharedSeedParam = null;
+                els.challengeBanner.classList.add('aqua-hidden');
+            });
+
+            els.guessForm.addEventListener('submit', handleGuess);
+            els.revealBtn.addEventListener('click', () => finishRound('revealed'));
+            els.nextRoundBtn.addEventListener('click', () => {
+                if (state.roundIdx < state.rounds.length - 1) {
+                    loadRound(state.roundIdx + 1);
+                } else {
+                    showResults();
+                }
+            });
+            els.quitBtn.addEventListener('click', () => showScreen('lobby'));
+            els.playAgainBtn.addEventListener('click', () => startGame());
+            els.replaySeedBtn.addEventListener('click', () => startGame(state.seed));
+            els.backLobbyBtn.addEventListener('click', () => showScreen('lobby'));
+
+            els.copyScoreBtn.addEventListener('click', () => {
+                copyText(els.shareText.value, 'Score card copied! Paste it to share with friends.');
+            });
+            els.copyLinkBtn.addEventListener('click', () => {
+                copyText(buildShareUrl(), 'Challenge link copied! Friends will get the exact same boards.');
+            });
+            els.nativeShareBtn.addEventListener('click', async () => {
+                try {
+                    await navigator.share({
+                        title: 'Survey Feud Score',
+                        text: els.shareText.value
+                    });
+                } catch {
+                    // User cancelled share dialog
+                }
+            });
+
+            els.clearHistoryBtn.addEventListener('click', () => {
+                writeStorage(STORAGE_SCORES, []);
+                renderLobbyScores();
+            });
+        })();
+    </script>
+</body>
+
+</html>

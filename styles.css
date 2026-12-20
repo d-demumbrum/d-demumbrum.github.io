@@ -1310,6 +1310,338 @@ a:hover {
 }
 
 /* ==========================================================================
+   Survey Feud (Family Feud-Style Game) — Early-00s Apple Aqua Game Board
+   ========================================================================== */
+
+.feud-status-bar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.feud-strikes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 30px;
+}
+
+.feud-strike-box {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-ui);
+    font-size: 16px;
+    font-weight: 900;
+    color: rgba(38, 66, 98, 0.25);
+    border: 1px solid rgba(100, 128, 160, 0.45);
+    background: rgba(255, 255, 255, 0.45);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);
+    transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.feud-strike-box.is-hit {
+    color: #ffffff;
+    border-color: #8f1d18;
+    text-shadow: 0 -1px 1px rgba(90, 10, 8, 0.7);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 48%, rgba(255, 148, 140, 0.35) 100%),
+        linear-gradient(180deg, #ff6c64 0%, #dc2f27 50%, #b81f18 52%, #e84e46 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.75),
+        0 2px 5px rgba(176, 30, 24, 0.38);
+    transform: scale(1.08);
+}
+
+.feud-question-card {
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    text-align: center;
+    border-radius: var(--radius-panel);
+    border: 1px solid #7d9bc0;
+    background:
+        linear-gradient(180deg, #ffffff 0%, #edf4fc 100%);
+    box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 2px 6px rgba(18, 48, 92, 0.1);
+}
+
+.feud-survey-badge {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 3px 12px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #16488a;
+    border-radius: var(--radius-pill);
+    border: 1px solid #8eb5e3;
+    background: linear-gradient(180deg, #f3f9ff 0%, #d5e7fc 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.feud-question-text {
+    margin: 0 !important;
+    font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+    font-weight: 700;
+    line-height: 1.35;
+    color: #132842;
+}
+
+/* Classic Aqua Game-Show Board */
+.feud-board-frame {
+    position: relative;
+    padding: 16px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    border: 2px solid #2b4e7c;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(130, 192, 255, 0.35) 0%, rgba(130, 192, 255, 0) 65%),
+        linear-gradient(180deg, #1b3f73 0%, #102a52 50%, #0b1f3d 100%);
+    box-shadow:
+        inset 0 2px 8px rgba(0, 0, 0, 0.45),
+        0 6px 16px rgba(16, 36, 68, 0.25);
+    overflow: hidden;
+}
+
+.feud-board-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.feud-board-grid--single {
+    grid-template-columns: minmax(0, 440px);
+    justify-content: center;
+}
+
+.feud-tile {
+    display: flex;
+    align-items: stretch;
+    min-height: 54px;
+    border-radius: 7px;
+    overflow: hidden;
+    border: 1px solid #6ba6ec;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 2px 5px rgba(0, 0, 0, 0.32);
+    transition: transform 220ms ease, background 220ms ease, border-color 220ms ease;
+}
+
+.feud-tile--hidden {
+    align-items: center;
+    justify-content: center;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.05) 48%, rgba(0, 0, 0, 0.08) 52%, rgba(96, 178, 255, 0.2) 100%),
+        linear-gradient(180deg, #3c8be8 0%, #1f64bf 50%, #164f9c 100%);
+}
+
+.feud-tile-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 30px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 800;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background: linear-gradient(180deg, rgba(16, 56, 114, 0.65), rgba(8, 34, 72, 0.8));
+    text-shadow: 0 -1px 1px rgba(0, 0, 0, 0.45);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.feud-tile--revealed {
+    border-color: #3f9c5f;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.12) 48%, rgba(255, 255, 255, 0) 52%),
+        linear-gradient(180deg, #f7fcff 0%, #d8ecfc 100%);
+    animation: feudFlip 280ms ease;
+}
+
+.feud-tile--missed {
+    border-color: #8b9bb0;
+    background: linear-gradient(180deg, #edf1f6 0%, #d5dce6 100%);
+    opacity: 0.9;
+    animation: feudFlip 280ms ease;
+}
+
+.feud-tile-rank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(180deg, #2d76d6 0%, #1552a8 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.feud-tile--missed .feud-tile-rank {
+    background: linear-gradient(180deg, #7d8b9e 0%, #596779 100%);
+}
+
+.feud-tile-answer {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    padding: 6px 10px;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: #0e2544;
+    line-height: 1.2;
+    word-break: break-word;
+}
+
+.feud-tile--missed .feud-tile-answer {
+    color: #465364;
+}
+
+.feud-tile-pts {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    padding: 0 8px;
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 800;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+    border-left: 1px solid rgba(255, 255, 255, 0.45);
+    text-shadow: 0 -1px 1px rgba(0, 0, 0, 0.45);
+    background: linear-gradient(180deg, #3fb968 0%, #1e8742 52%, #176f35 100%);
+}
+
+.feud-tile--missed .feud-tile-pts {
+    background: linear-gradient(180deg, #8795a8 0%, #616f82 100%);
+}
+
+/* Big classic red Strike Flash overlay */
+.feud-strike-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    background: rgba(140, 16, 12, 0.28);
+    opacity: 0;
+    transform: scale(0.85);
+    transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.feud-strike-overlay.is-visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.feud-strike-stamp {
+    padding: 8px 26px;
+    border-radius: 14px;
+    font-size: clamp(2.8rem, 7vw, 4.5rem);
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    color: #ffffff;
+    border: 4px solid #ffffff;
+    text-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 48%),
+        linear-gradient(180deg, #ff5f57 0%, #cc1f18 100%);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes feudFlip {
+    0% { transform: scaleY(0.15); opacity: 0.4; }
+    100% { transform: scaleY(1); opacity: 1; }
+}
+
+.feud-guess-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 10px;
+    align-items: center;
+}
+
+.feud-feedback {
+    min-height: 22px;
+    margin: 10px 0 0 !important;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--ink-secondary);
+}
+
+.feud-feedback--good { color: #156d32; }
+.feud-feedback--bad { color: #a9201a; }
+.feud-feedback--warn { color: #8c5200; }
+
+.feud-share-box {
+    width: 100%;
+    min-height: 112px;
+    padding: 12px 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.5;
+    color: #162f4d;
+    background: #f5f9fe;
+    border: 1px solid #96b0cd;
+    border-radius: var(--radius-input);
+    box-shadow: inset 0 1px 3px rgba(18, 36, 62, 0.12);
+    resize: vertical;
+}
+
+.feud-share-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.feud-round-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    border-radius: var(--radius-panel);
+    border: 1px solid #7ea6d6;
+    background: linear-gradient(180deg, #f3f9ff 0%, #dcebfb 100%);
+}
+
+.feud-round-banner strong {
+    font-size: 14px;
+    color: #123c78;
+}
+
+.feud-best-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: var(--radius-pill);
+    color: #5c3c00;
+    border: 1px solid #d1a345;
+    background: linear-gradient(180deg, #fff8de 0%, #f4dd99 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* ==========================================================================
    Footer (Classic understated early-00s apple.com footer)
    ========================================================================== */
 
@@ -1397,6 +1729,10 @@ a:hover {
         width: 100%;
     }
 
+    .aqua-tabs li:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+
     .aqua-tab-link {
         border-radius: var(--radius-pill);
         border-bottom: 1px solid #969da8;
@@ -1447,6 +1783,22 @@ a:hover {
 
     .aqua-lcd-grid {
         grid-template-columns: 1fr;
+    }
+
+    .feud-status-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .feud-board-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feud-guess-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .feud-guess-row input {
+        grid-column: 1 / -1;
     }
 
     .aqua-lcd-value {

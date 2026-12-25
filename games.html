@@ -341,8 +341,100 @@
 
             const STOP_WORDS = new Set([
                 'a', 'an', 'the', 'my', 'his', 'her', 'their', 'our', 'your', 'its',
-                'it', 'em', 'to', 'of', 'on', 'in', 'for', 'at', 'with', 'from', 'by'
+                'it', 'em', 'to', 'of', 'on', 'in', 'for', 'at', 'with', 'from', 'by', 'is', 'are', 'be'
             ]);
+
+            const IRREGULAR_STEMS = {
+                feet: 'foot', teeth: 'tooth', mice: 'mouse', men: 'man', women: 'woman',
+                children: 'child', geese: 'goose', people: 'person', calves: 'calf',
+                knives: 'knife', wives: 'wife', lives: 'life', leaves: 'leaf', wolves: 'wolf'
+            };
+
+            // Bidirectional synonym & close-phrase groups
+            const SYNONYM_GROUPS = [
+                ['money', 'cash', 'bucks', 'dollars', 'finances', 'dough', 'paycheck', 'wealth', 'rich'],
+                ['car', 'auto', 'automobile', 'vehicle', 'ride', 'truck'],
+                ['bathroom', 'restroom', 'toilet', 'lavatory', 'john', 'potty', 'crapper'],
+                ['clothes', 'clothing', 'outfit', 'attire', 'wardrobe', 'apparel', 'duds'],
+                ['dog', 'puppy', 'pooch', 'hound', 'mutt', 'canine'],
+                ['cat', 'kitty', 'kitten', 'feline'],
+                ['phone', 'cell', 'cellphone', 'cell phone', 'smartphone', 'mobile', 'telephone'],
+                ['spouse', 'partner', 'mate', 'husband', 'wife', 'hubby', 'significant other'],
+                ['friend', 'buddy', 'pal', 'bestie', 'bff', 'amigo', 'mate'],
+                ['food', 'meal', 'meals', 'snacks', 'grub', 'groceries', 'dinner', 'lunch', 'breakfast'],
+                ['sleep', 'nap', 'slumber', 'snooze', 'doze', 'saw logs'],
+                ['pee', 'urinate', 'whiz', 'tinkle', 'number one'],
+                ['poop', 'poo', 'crap', 'doody', 'dooky', 'turd', 'dump', 'deuce', 'number two'],
+                ['drink', 'beverage', 'booze', 'alcohol', 'liquor', 'cocktails'],
+                ['beer', 'brew', 'brewski', 'ale'],
+                ['tv', 'television', 'telly'],
+                ['kid', 'child', 'toddler', 'baby', 'infant'],
+                ['mom', 'mother', 'mama', 'ma'],
+                ['dad', 'father', 'papa', 'pa'],
+                ['grandma', 'grandmother', 'granny', 'nana'],
+                ['grandpa', 'grandfather', 'gramps', 'pops'],
+                ['kiss', 'smooch', 'peck', 'make out'],
+                ['stomach', 'belly', 'tummy', 'gut', 'abdomen', 'abs'],
+                ['butt', 'booty', 'behind', 'rear', 'bottom', 'ass', 'bum', 'tush', 'patootie'],
+                ['breasts', 'boobs', 'boob', 'chest', 'melons', 'knockers', 'jugs', 'cleavage'],
+                ['underwear', 'undies', 'panties', 'boxers', 'briefs', 'lingerie', 'thong'],
+                ['shoe', 'sneakers', 'heels', 'boots', 'footwear', 'slippers'],
+                ['movie', 'film', 'flick', 'cinema'],
+                ['work', 'job', 'career', 'office'],
+                ['house', 'home', 'apartment', 'place', 'condo'],
+                ['police', 'cop', 'cops', 'officer', 'popo', 'po po'],
+                ['angry', 'mad', 'furious', 'pissed', 'upset'],
+                ['happy', 'glad', 'joyful', 'excited'],
+                ['scared', 'afraid', 'frightened', 'terrified', 'petrified'],
+                ['ugly', 'hideous', 'unattractive', 'gross'],
+                ['pretty', 'beautiful', 'hot', 'sexy', 'attractive', 'gorgeous', 'cute', 'handsome', 'fine'],
+                ['fat', 'chubby', 'overweight', 'heavy', 'porky', 'obese', 'lard'],
+                ['skinny', 'thin', 'slim', 'slender'],
+                ['old', 'elderly', 'aged', 'senior'],
+                ['sick', 'ill', 'nauseous'],
+                ['vomit', 'puke', 'throw up', 'hurl', 'barf', 'blow chunks'],
+                ['fart', 'toot', 'gas', 'pass gas', 'let one rip', 'cut cheese'],
+                ['cheat', 'cheating', 'affair', 'unfaithful', 'infidelity'],
+                ['wedding', 'marriage', 'matrimony', 'nuptials', 'gettin hitched'],
+                ['divorce', 'split', 'breakup'],
+                ['gym', 'workout', 'exercise', 'fitness'],
+                ['doctor', 'physician', 'doc'],
+                ['lawyer', 'attorney'],
+                ['gift', 'present'],
+                ['vacation', 'trip', 'holiday', 'vacay', 'getaway'],
+                ['store', 'shop', 'mall', 'market'],
+                ['restaurant', 'diner', 'cafe', 'bistro', 'eatery', 'deli'],
+                ['bar', 'pub', 'club', 'nightclub', 'tavern', 'lounge'],
+                ['bed', 'mattress'],
+                ['couch', 'sofa'],
+                ['computer', 'laptop', 'pc', 'mac', 'tablet'],
+                ['bug', 'insect', 'spider', 'ant', 'roach', 'fly', 'mosquito'],
+                ['gun', 'weapon', 'pistol', 'rifle', 'firearm'],
+                ['knife', 'blade', 'dagger', 'sword', 'machete'],
+                ['smile', 'grin', 'smirk'],
+                ['laugh', 'giggle', 'chuckle', 'cackle'],
+                ['cry', 'weep', 'sob'],
+                ['yell', 'scream', 'shout', 'holler'],
+                ['talk', 'chat', 'speak', 'gossip', 'yak'],
+                ['run', 'jog', 'sprint'],
+                ['walk', 'stroll', 'hike'],
+                ['eat', 'chew', 'bite', 'devour', 'snack'],
+                ['wash', 'clean', 'scrub', 'bathe', 'shower'],
+                ['trash', 'garbage', 'rubbish', 'junk'],
+                ['ring', 'jewelry', 'diamond', 'bling'],
+                ['flower', 'flowers', 'roses', 'bouquet', 'daisies', 'carnations', 'tulips'],
+                ['cake', 'cupcake', 'pastry', 'dessert'],
+                ['candy', 'chocolate', 'sweets'],
+                ['ice cream', 'gelato'],
+                ['soda', 'pop', 'cola'],
+                ['toilet paper', 'tp', 'tissue', 'tissues'],
+                ['magazine', 'mag', 'mags'],
+                ['picture', 'photo', 'pic', 'pics', 'selfie'],
+                ['weed', 'pot', 'marijuana'],
+                ['boyfriend', 'girlfriend', 'boo', 'lover'],
+                ['nose', 'honker'],
+                ['mouth', 'lips', 'piehole']
+            ];
 
             const SPECIAL_ALIASES = {
                 '$$$': ['money', 'cash', 'dollars', 'bucks', 'finances'],
@@ -350,30 +442,8 @@
                 'b/c': ['because'],
                 '&': ['and'],
                 '#': ['number'],
-                'tp': ['toilet paper', 'tissue'],
-                'tv': ['television'],
-                'bo': ['body odor'],
                 'id': ['identification', 'license'],
-                'duds': ['clothes', 'clothing'],
-                'whiz': ['pee', 'urinate'],
-                'doody': ['poop', 'poo'],
-                'doo': ['poop', 'poo'],
-                'deuce': ['poop', 'poo'],
-                'poo': ['poop'],
-                'pot': ['weed', 'marijuana'],
-                'boo': ['partner', 'boyfriend', 'girlfriend', 'spouse'],
-                'mate': ['spouse', 'partner', 'husband', 'wife'],
-                'hubby': ['husband'],
-                'granny': ['grandma', 'grandmother'],
-                'gramps': ['grandpa', 'grandfather'],
-                'ma': ['mom', 'mother'],
-                'pa': ['dad', 'father'],
-                'mag': ['magazine'],
-                'mags': ['magazines'],
-                'pic': ['picture', 'photo'],
-                'pics': ['pictures', 'photos'],
-                'vacay': ['vacation'],
-                'booze': ['alcohol', 'liquor', 'beer', 'drinks']
+                'bo': ['body odor']
             };
 
             let state = null;
@@ -529,17 +599,51 @@
             }
 
             function stemWord(w) {
+                if (IRREGULAR_STEMS[w]) return IRREGULAR_STEMS[w];
                 if (w.length > 4 && w.endsWith('ies')) return w.slice(0, -3) + 'y';
                 if (w.length > 5 && w.endsWith('ing')) return w.slice(0, -3);
+                if (w.length > 4 && w.endsWith('ed')) return w.slice(0, -2);
+                if (w.length > 4 && w.endsWith('er')) return w.slice(0, -2);
                 if (w.length > 4 && w.endsWith('es')) return w.slice(0, -2);
                 if (w.length > 3 && w.endsWith('s') && !w.endsWith('ss')) return w.slice(0, -1);
                 return w;
             }
 
+            // Build fast lookup from stemmed token/phrase -> Set of group IDs
+            const SYNONYM_INDEX = new Map();
+            const SYNONYM_PHRASES = [];
+            SYNONYM_GROUPS.forEach((group, groupId) => {
+                group.forEach((entry) => {
+                    const norm = normalizeText(entry);
+                    if (!norm) return;
+                    if (norm.includes(' ')) {
+                        SYNONYM_PHRASES.push({ phrase: norm, groupId });
+                    } else {
+                        const stemmed = stemWord(norm);
+                        if (!SYNONYM_INDEX.has(stemmed)) SYNONYM_INDEX.set(stemmed, new Set());
+                        SYNONYM_INDEX.get(stemmed).add(groupId);
+                        if (!SYNONYM_INDEX.has(norm)) SYNONYM_INDEX.set(norm, new Set());
+                        SYNONYM_INDEX.get(norm).add(groupId);
+                    }
+                });
+            });
+
             function contentTokens(str) {
                 const raw = normalizeText(str).split(' ').filter(Boolean);
                 const filtered = raw.filter((t) => !STOP_WORDS.has(t));
                 return (filtered.length > 0 ? filtered : raw).map(stemWord);
+            }
+
+            function extractConceptIds(normStr, tokens) {
+                const ids = new Set();
+                SYNONYM_PHRASES.forEach(({ phrase, groupId }) => {
+                    if (normStr.includes(phrase)) ids.add(groupId);
+                });
+                tokens.forEach((t) => {
+                    const set = SYNONYM_INDEX.get(t);
+                    if (set) set.forEach((id) => ids.add(id));
+                });
+                return ids;
             }
 
             function levenshtein(a, b) {
@@ -564,6 +668,14 @@
 
             function wordMatch(guessTok, targetTok) {
                 if (guessTok === targetTok) return true;
+                // Check shared synonym group
+                const gSet = SYNONYM_INDEX.get(guessTok);
+                const tSet = SYNONYM_INDEX.get(targetTok);
+                if (gSet && tSet) {
+                    for (const id of gSet) {
+                        if (tSet.has(id)) return true;
+                    }
+                }
                 if (guessTok.length < 3 || targetTok.length < 3) return false;
                 const maxLen = Math.max(guessTok.length, targetTok.length);
                 const dist = levenshtein(guessTok, targetTok);
@@ -589,64 +701,79 @@
                 return Array.from(variants);
             }
 
-            function findMatchingAnswer(guess, answers) {
+            function scoreCandidate(normGuess, guessTokens, guessJoined, guessConcepts, cand) {
+                const normCand = normalizeText(cand);
+                if (!normCand) return 0;
+                if (normGuess === normCand) return 100;
+
+                const candTokens = contentTokens(cand);
+                const candJoined = candTokens.join('');
+
+                // Exact stemmed/compacted phrase match (e.g. "hula hoop" == "hulahoop")
+                if (guessJoined === candJoined && guessJoined.length >= 2) return 95;
+
+                // Phrase-level synonym concept overlap (e.g. "throw up" <-> "puke", "toilet paper" <-> "tp")
+                const candConcepts = extractConceptIds(normCand, candTokens);
+                for (const id of guessConcepts) {
+                    if (candConcepts.has(id)) return 88;
+                }
+
+                // Whole-phrase fuzzy match for short single-concept answers
+                if (candTokens.length === 1 && guessTokens.length === 1) {
+                    return wordMatch(guessTokens[0], candTokens[0]) ? 90 : 0;
+                }
+
+                // Token-by-token & synonym match
+                const matchedGuess = guessTokens.filter((gt) =>
+                    candTokens.some((ct) => wordMatch(gt, ct))
+                ).length;
+                const matchedCand = candTokens.filter((ct) =>
+                    guessTokens.some((gt) => wordMatch(gt, ct))
+                ).length;
+
+                if (matchedGuess === guessTokens.length && matchedGuess >= 1) {
+                    if (guessTokens.length === 1 && guessTokens[0].length < 3) return 0;
+                    return 60 + (matchedCand / candTokens.length) * 25;
+                }
+                if (candTokens.length > 0 && matchedCand === candTokens.length) {
+                    return 55 + (matchedGuess / guessTokens.length) * 20;
+                }
+                return 0;
+            }
+
+            function findMatchingAnswer(guess, answers, revealedFlags) {
                 const normGuess = normalizeText(guess);
                 if (!normGuess) return -1;
                 const guessTokens = contentTokens(guess);
                 if (guessTokens.length === 0) return -1;
                 const guessJoined = guessTokens.join('');
+                const guessConcepts = extractConceptIds(normGuess, guessTokens);
 
-                let bestIdx = -1;
-                let bestScore = 0;
+                let bestUnrevealedIdx = -1;
+                let bestUnrevealedScore = 0;
+                let bestAnyIdx = -1;
+                let bestAnyScore = 0;
 
                 answers.forEach((ans, idx) => {
                     const candidates = buildCandidates(ans.text);
+                    let topForAns = 0;
                     for (const cand of candidates) {
-                        const normCand = normalizeText(cand);
-                        if (!normCand) continue;
-                        if (normGuess === normCand) {
-                            bestIdx = idx;
-                            bestScore = 100;
-                            return;
+                        const s = scoreCandidate(normGuess, guessTokens, guessJoined, guessConcepts, cand);
+                        if (s > topForAns) topForAns = s;
+                    }
+                    if (topForAns >= 55) {
+                        if (topForAns > bestAnyScore) {
+                            bestAnyScore = topForAns;
+                            bestAnyIdx = idx;
                         }
-                        const candTokens = contentTokens(cand);
-                        const candJoined = candTokens.join('');
-
-                        // Exact stemmed/compacted phrase match (e.g. "hula hoop" == "hulahoop")
-                        if (guessJoined === candJoined && guessJoined.length >= 2) {
-                            if (95 > bestScore) { bestScore = 95; bestIdx = idx; }
-                            continue;
-                        }
-
-                        // Whole-phrase fuzzy match for short single-concept answers
-                        if (candTokens.length === 1 && guessTokens.length === 1) {
-                            if (wordMatch(guessTokens[0], candTokens[0])) {
-                                if (90 > bestScore) { bestScore = 90; bestIdx = idx; }
-                            }
-                            continue;
-                        }
-
-                        // Every guess token matches a token in candidate (e.g. "phone" -> "the phone", "kite" -> "fly a kite")
-                        const matchedGuess = guessTokens.filter((gt) =>
-                            candTokens.some((ct) => wordMatch(gt, ct))
-                        ).length;
-                        const matchedCand = candTokens.filter((ct) =>
-                            guessTokens.some((gt) => wordMatch(gt, ct))
-                        ).length;
-
-                        if (matchedGuess === guessTokens.length && matchedGuess >= 1) {
-                            // Require meaningful token length if single word matching multi-word
-                            if (guessTokens.length === 1 && guessTokens[0].length < 3) continue;
-                            const score = 60 + (matchedCand / candTokens.length) * 25;
-                            if (score > bestScore) { bestScore = score; bestIdx = idx; }
-                        } else if (candTokens.length > 0 && matchedCand === candTokens.length) {
-                            const score = 55 + (matchedGuess / guessTokens.length) * 20;
-                            if (score > bestScore) { bestScore = score; bestIdx = idx; }
+                        if (revealedFlags && !revealedFlags[idx] && topForAns > bestUnrevealedScore) {
+                            bestUnrevealedScore = topForAns;
+                            bestUnrevealedIdx = idx;
                         }
                     }
                 });
 
-                return bestScore >= 55 ? bestIdx : -1;
+                return bestUnrevealedIdx >= 0 ? bestUnrevealedIdx : bestAnyIdx;
             }
 
             /* ---------- Storage Helpers ---------- */
@@ -895,7 +1022,7 @@
                     return;
                 }
 
-                const matchIdx = findMatchingAnswer(guess, cur.q.answers);
+                const matchIdx = findMatchingAnswer(guess, cur.q.answers, cur.revealed);
                 els.guessInput.value = '';
 
                 if (matchIdx >= 0) {

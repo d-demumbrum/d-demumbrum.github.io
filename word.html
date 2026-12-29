@@ -12,7 +12,7 @@
     </script>
 
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Daniel DeMumbrum - WORD</title>
     <link rel="stylesheet" href="styles.css">
     <style>
@@ -37,6 +37,7 @@
             --w-toast-text: #ffffff;
             --w-shadow: 0 6px 18px rgba(18, 36, 62, 0.22);
 
+            position: relative;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -45,6 +46,7 @@
             color: var(--w-text);
             background: var(--w-bg);
             transition: background 0.22s ease, color 0.22s ease;
+            touch-action: manipulation;
         }
 
         .word-app.dark {
@@ -89,12 +91,31 @@
             --w-shadow: none;
         }
 
+        
+        .word-mobile-input {
+            position: fixed;
+            top: 0;
+            left: -9999px;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            font-size: 16px;
+            border: 0;
+            padding: 0;
+            margin: 0;
+            background: transparent;
+            color: transparent;
+            caret-color: transparent;
+        }
+
         .word-toolbar {
             width: 100%;
             max-width: 480px;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
             margin-bottom: 12px;
             padding-bottom: 10px;
             border-bottom: 1px solid rgba(130, 145, 165, 0.35);
@@ -119,15 +140,16 @@
             border: 1px solid var(--w-kbd-border);
             color: var(--w-text);
             font-family: var(--font-ui);
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 700;
             line-height: 1;
-            padding: 6px 12px;
+            padding: 7px 11px;
             border-radius: 9999px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
+            touch-action: manipulation;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 2px rgba(0, 0, 0, 0.08);
             transition: filter 0.12s ease, transform 0.08s ease;
         }
@@ -139,6 +161,13 @@
             box-shadow: 0 0 0 2px rgba(58, 142, 230, 0.35);
         }
 
+        .word-hint {
+            margin: 0 0 10px !important;
+            font-size: 12px;
+            color: var(--w-sub-text);
+            text-align: center;
+        }
+
         .word-toast {
             position: fixed;
             top: 18px;
@@ -146,8 +175,8 @@
             transform: translateX(-50%) translateY(-12px);
             opacity: 0;
             pointer-events: none;
-            background: var(--toast-bg, #16304c);
-            color: var(--toast-text, #ffffff);
+            background: #16304c;
+            color: #ffffff;
             padding: 10px 20px;
             border-radius: 999px;
             font-size: 13px;
@@ -171,7 +200,9 @@
             gap: 6px;
             width: 100%;
             max-width: 340px;
-            margin: 4px auto 16px;
+            margin: 2px auto 16px;
+            cursor: text;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .word-row {
@@ -275,8 +306,8 @@
 
         .word-kb-row {
             display: flex;
-            gap: 6px;
-            margin-bottom: 6px;
+            gap: 5px;
+            margin-bottom: 5px;
         }
 
         .word-kb-row:last-child { margin-bottom: 0; }
@@ -297,6 +328,8 @@
             align-items: center;
             justify-content: center;
             user-select: none;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 1px 2px rgba(0, 0, 0, 0.1);
             transition: filter 0.1s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
         }
@@ -307,7 +340,7 @@
         .word-key.key-wide {
             flex: 1.6 1 0;
             font-size: 11px;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.04em;
         }
 
         .word-key.enter {
@@ -340,7 +373,7 @@
             pointer-events: none;
         }
 
-        /* Modal */
+      
         .word-modal {
             position: fixed;
             inset: 0;
@@ -488,10 +521,22 @@
             flex-wrap: wrap;
         }
 
-        @media (max-width: 480px) {
-            .word-tile { font-size: 20px; }
-            .word-key { height: 44px; font-size: 12px; }
-            .word-key.key-wide { font-size: 9.5px; }
+        
+        @media (max-width: 520px) {
+            .word-app {
+                padding: 10px 6px 16px;
+            }
+            .word-board {
+                max-width: min(300px, 84vw);
+                gap: 5px;
+                margin-bottom: 12px;
+            }
+            .word-row { gap: 5px; }
+            .word-tile { font-size: 22px; }
+            .word-kb-row { gap: 4px; margin-bottom: 4px; }
+            .word-key { height: 42px; font-size: 13px; border-radius: 5px; }
+            .word-key.key-wide { font-size: 10px; }
+            .word-icon-btn { padding: 6px 10px; font-size: 11.5px; }
         }
     </style>
 </head>
@@ -546,14 +591,31 @@
 
             <main class="aqua-content aqua-content--tool" id="main-content">
                 <div class="word-app" id="wordApp">
+                    <!-- Hidden input that brings up the native iOS/Android keyboard -->
+                    <input
+                        id="mobileInput"
+                        class="word-mobile-input"
+                        type="text"
+                        inputmode="text"
+                        autocomplete="off"
+                        autocorrect="off"
+                        autocapitalize="characters"
+                        spellcheck="false"
+                        enterkeyhint="send"
+                        aria-label="Type your 5-letter guess"
+                    />
+
                     <div class="word-toolbar">
                         <span class="word-toolbar-label">6 × 5 Board</span>
                         <div class="word-actions">
+                            <button class="word-icon-btn" id="typeBtn" type="button" aria-label="Open phone keyboard" title="Open keyboard">⌨️ Type</button>
                             <button class="word-icon-btn" id="darkBtn" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Dark mode">🌙 Dark</button>
                             <button class="word-icon-btn" id="contrastBtn" type="button" aria-label="Toggle high contrast mode" aria-pressed="false" title="High contrast">◐ Contrast</button>
                             <button class="word-icon-btn" id="statsBtn" type="button" aria-label="View stats" title="Stats">📊 Stats</button>
                         </div>
                     </div>
+
+                    <p class="word-hint">Tap the board or <strong>⌨️ Type</strong> to use your phone keyboard.</p>
 
                     <div class="word-board" id="board" aria-label="Guess the 5-letter word"></div>
                     <div class="word-keyboard" id="keyboard" aria-label="On-screen keyboard"></div>
@@ -689,10 +751,11 @@
                 return results;
             }
 
-            let wordAppEl, boardEl, keyboardEl, toastEl, endPanelEl, endMessageEl,
-                statsModalEl, modalBackdrop, statGamesEl, statWinPctEl, statStreakEl,
-                statMaxStreakEl, distributionEl, darkBtn, contrastBtn, statsBtn,
-                closeStatsBtn, closeStatsBtn2, newGameBtn, shareBtn, shareBtnModal;
+            let wordAppEl, boardEl, keyboardEl, mobileInputEl, typeBtn, toastEl,
+                endPanelEl, endMessageEl, statsModalEl, modalBackdrop, statGamesEl,
+                statWinPctEl, statStreakEl, statMaxStreakEl, distributionEl,
+                darkBtn, contrastBtn, statsBtn, closeStatsBtn, closeStatsBtn2,
+                newGameBtn, shareBtn, shareBtnModal;
 
             let keyStates = {};
             let keyElements = {};
@@ -710,6 +773,8 @@
                 wordAppEl = document.getElementById('wordApp');
                 boardEl = document.getElementById('board');
                 keyboardEl = document.getElementById('keyboard');
+                mobileInputEl = document.getElementById('mobileInput');
+                typeBtn = document.getElementById('typeBtn');
                 toastEl = document.getElementById('toast');
                 endPanelEl = document.getElementById('endPanel');
                 endMessageEl = document.getElementById('endMessage');
@@ -728,6 +793,12 @@
                 newGameBtn = document.getElementById('newGameBtn');
                 shareBtn = document.getElementById('shareBtn');
                 shareBtnModal = document.getElementById('shareBtnModal');
+            }
+
+            function focusMobileInput() {
+                if (!canInput() || !mobileInputEl) return;
+                mobileInputEl.value = '';
+                mobileInputEl.focus({ preventScroll: true });
             }
 
             function buildBoard() {
@@ -892,6 +963,7 @@
                 state.gameOver = true;
                 state.gameWon = won;
                 state.finalGuessCount = guessCount;
+                if (mobileInputEl) mobileInputEl.blur();
 
                 const stats = loadStats();
                 stats.gamesPlayed++;
@@ -925,6 +997,7 @@
                 state.inputLocked = false;
                 state.revealedRows = [];
                 keyStates = {};
+                if (mobileInputEl) mobileInputEl.value = '';
                 buildBoard();
                 buildKeyboard();
                 keyboardEl.classList.remove('locked');
@@ -1022,6 +1095,35 @@
             function init() {
                 bindDom();
 
+                // Tap board or "Type" button to bring up native mobile keyboard
+                boardEl.addEventListener('click', focusMobileInput);
+                typeBtn.addEventListener('click', focusMobileInput);
+
+                // Sync native mobile keyboard input -> game board
+                mobileInputEl.addEventListener('input', function () {
+                    const val = mobileInputEl.value;
+                    mobileInputEl.value = '';
+                    if (!canInput()) return;
+                    const letters = val.replace(/[^a-zA-Z]/g, '').toUpperCase();
+                    for (let i = 0; i < letters.length; i++) {
+                        insertLetter(letters[i]);
+                    }
+                });
+
+                mobileInputEl.addEventListener('keydown', function (e) {
+                    if (isModalOpen()) {
+                        if (e.key === 'Escape') closeStatsModal();
+                        return;
+                    }
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        handleKey('Enter');
+                    } else if (e.key === 'Backspace') {
+                        e.preventDefault();
+                        handleKey('Backspace');
+                    }
+                });
+
                 darkBtn.addEventListener('click', function () {
                     const prefs = loadPrefs();
                     prefs.dark = !prefs.dark;
@@ -1044,7 +1146,9 @@
                 shareBtn.addEventListener('click', shareGame);
                 shareBtnModal.addEventListener('click', shareGame);
 
+                // Desktop physical keyboard fallback (when hidden input isn't focused)
                 document.addEventListener('keydown', function (e) {
+                    if (document.activeElement === mobileInputEl) return;
                     if (isModalOpen()) {
                         if (e.key === 'Escape') closeStatsModal();
                         return;

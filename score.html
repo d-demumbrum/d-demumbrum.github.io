@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NEJFXET6VL"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-NEJFXET6VL');
+    </script>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Daniel DeMumbrum - Live Scoreboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Scoreboard — Scoped to .sb-* inside .aqua-window */
+        .sb-app {
+            --sb-text: #1a1f26;
+            --sb-muted: #55606e;
+            --sb-card-bg: #ffffff;
+            --sb-card-border: #b4bcc8;
+            --sb-lcd-bg: linear-gradient(180deg, #eaf4fc 0%, #d4e6f7 100%);
+            --sb-lcd-border: #7c96b2;
+            --sb-live: #c92a2a;
+            --sb-win: #0e2845;
+            --sb-lose: #6c7580;
+
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            color: var(--sb-text);
+            padding: 8px 4px 16px;
+        }
+
+        .sb-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(130, 145, 165, 0.35);
+        }
+
+        .sb-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .sb-tab {
+            background: linear-gradient(180deg, #f8fafc 0%, #dce2ea 100%);
+            border: 1px solid #96a0ae;
+            color: #1f2630;
+            font-family: var(--font-ui);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            cursor: pointer;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 2px rgba(0, 0, 0, 0.08);
+            transition: filter 0.12s ease, transform 0.08s ease;
+        }
+
+        .sb-tab:hover { filter: brightness(1.04); }
+        .sb-tab:active { transform: translateY(1px); }
+
+        .sb-tab.active {
+            background: linear-gradient(180deg, #5daeff 0%, #1d6fd6 100%);
+            border-color: #164e9a;
+            color: #ffffff;
+            text-shadow: 0 -1px 1px rgba(10, 44, 102, 0.65);
+        }
+
+        .sb-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sb-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--sb-muted);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .sb-updated {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: #2c4c6e;
+            background: var(--sb-lcd-bg);
+            border: 1px solid var(--sb-lcd-border);
+            border-radius: 6px;
+            padding: 4px 8px;
+        }
+
+        .sb-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 10px;
+        }
+
+        .sb-card {
+            background: var(--sb-card-bg);
+            border: 1px solid var(--sb-card-border);
+            border-radius: 8px;
+            padding: 10px 12px;
+            box-shadow: 0 2px 6px rgba(18, 36, 62, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .sb-card.is-live {
+            border-color: #e03131;
+            box-shadow: 0 0 0 1px rgba(224, 49, 49, 0.25), 0 2px 8px rgba(201, 42, 42, 0.12);
+        }
+
+        .sb-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--sb-muted);
+            padding-bottom: 5px;
+            border-bottom: 1px solid #e6ebf1;
+        }
+
+        .sb-live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--sb-live);
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 999px;
+            letter-spacing: 0.06em;
+        }
+
+        .sb-live-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ffffff;
+            animation: sbPulse 1.3s ease-in-out infinite;
+        }
+
+        @keyframes sbPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .sb-team-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .sb-team-info {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .sb-abbr {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--sb-text);
+            letter-spacing: 0.02em;
+        }
+
+        .sb-record {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--sb-muted);
+        }
+
+        .sb-score {
+            font-family: var(--font-mono);
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--sb-lose);
+        }
+
+        .sb-team-row.winner .sb-abbr,
+        .sb-team-row.winner .sb-score {
+            color: var(--sb-win);
+            font-weight: 900;
+        }
+
+        .sb-team-row.loser .sb-abbr,
+        .sb-team-row.loser .sb-score {
+            color: var(--sb-lose);
+            opacity: 0.8;
+        }
+
+        .sb-state {
+            text-align: center;
+            padding: 28px 16px;
+            border: 1px dashed #b4bcc8;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.65);
+            color: var(--sb-muted);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .sb-state.error {
+            border-color: #e03131;
+            color: #9c1d1d;
+            background: #fff5f5;
+        }
+
+        @media (max-width: 520px) {
+            .sb-toolbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .sb-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="aqua-shell">
+        <header class="aqua-global-header">
+            <div class="aqua-menubar">
+                <a class="aqua-brand" href="index.html">
+                    <span class="aqua-orb-logo" aria-hidden="true">DD</span>
+                    <span class="aqua-brand-text">
+                        <span class="aqua-brand-name">Daniel DeMumbrum</span>
+                        <span class="aqua-brand-sub">IT Portfolio &amp; Tools</span>
+                    </span>
+                </a>
+
+                <button class="aqua-btn aqua-btn--sm aqua-menu-toggle" type="button"
+                    data-menu-toggle aria-expanded="false" aria-controls="site-nav">
+                    Menu
+                </button>
+
+                <nav class="aqua-nav-wrap" id="site-nav" aria-label="Primary navigation" data-nav-wrap>
+                    <ul class="aqua-tabs">
+                        <li><a class="aqua-tab-link" href="index.html">Resume</a></li>
+                        <li><a class="aqua-tab-link" href="projects.html">Projects</a></li>
+                        <li><a class="aqua-tab-link" href="media.html">Media</a></li>
+                        <li><a class="aqua-tab-link" href="total.html">Total</a></li>
+                        <li><a class="aqua-tab-link" href="games.html">Games</a></li>
+                        <li><a class="aqua-tab-link" href="word.html">Word</a></li>
+                        <li><a class="aqua-tab-link active" aria-current="page" href="score.html">Scores</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <div class="aqua-window">
+            <div class="aqua-titlebar">
+                <div class="aqua-traffic-lights" aria-hidden="true">
+                    <span class="aqua-dot aqua-dot--red"></span>
+                    <span class="aqua-dot aqua-dot--yellow"></span>
+                    <span class="aqua-dot aqua-dot--green"></span>
+                </div>
+                <span class="aqua-titlebar-text">SCOREBOARD.app — Live Sports Scores</span>
+            </div>
+
+            <div class="aqua-hero">
+                <h1>Live Scoreboard</h1>
+                <p class="aqua-hero-subtitle">Real-time ESPN scores for NBA, NFL, MLB, and NCAA Men's Basketball.</p>
+            </div>
+
+            <main class="aqua-content aqua-content--tool" id="main-content">
+                <div class="sb-app">
+                    <div class="sb-toolbar">
+                        <div class="sb-tabs" id="sbTabs" role="tablist" aria-label="Leagues">
+                            <button class="sb-tab active" type="button" role="tab" aria-selected="true" data-league="nba">NBA</button>
+                            <button class="sb-tab" type="button" role="tab" aria-selected="false" data-league="nfl">NFL</button>
+                            <button class="sb-tab" type="button" role="tab" aria-selected="false" data-league="mlb">MLB</button>
+                            <button class="sb-tab" type="button" role="tab" aria-selected="false" data-league="ncaam">NCAAM</button>
+                        </div>
+
+                        <div class="sb-controls">
+                            <label class="sb-toggle">
+                                <input type="checkbox" id="sbAutoRefresh" checked>
+                                Auto (30s)
+                            </label>
+                            <button class="aqua-btn aqua-btn--sm" id="sbRefreshBtn" type="button">Refresh</button>
+                            <span class="sb-updated" id="sbUpdated">Updated: --:--:--</span>
+                        </div>
+                    </div>
+
+                    <div id="sbBoard" aria-live="polite">
+                        <div class="sb-state">Loading scores…</div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer class="aqua-footer">
+            <div class="aqua-footer-links">
+                <a href="mailto:demumbrum@live.com">demumbrum@live.com</a>
+                <span class="aqua-footer-sep" aria-hidden="true">|</span>
+                <a href="https://www.linkedin.com/in/daniel-demumbrum-b523322ba" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+                <span class="aqua-footer-sep" aria-hidden="true">|</span>
+                <a href="total.html">Sports Total Predictor</a>
+                <span class="aqua-footer-sep" aria-hidden="true">|</span>
+                <a href="word.html">Word</a>
+                <span class="aqua-footer-sep" aria-hidden="true">|</span>
+                <a href="score.html">Scores</a>
+            </div>
+            <p class="aqua-footer-copy">demumbrum.xyz — Resume · Projects · Media · Total · Games · Word · Scores</p>
+        </footer>
+    </div>
+
+    <script src="site.js"></script>
+    <script>
+        (function () {
+            'use strict';
+
+            const ENDPOINTS = {
+                nba: 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard',
+                nfl: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard',
+                mlb: 'https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/scoreboard',
+                ncaam: 'https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard'
+            };
+
+            const REFRESH_MS = 30000;
+            let activeLeague = 'nba';
+            let timerId = null;
+
+            const tabsEl = document.getElementById('sbTabs');
+            const boardEl = document.getElementById('sbBoard');
+            const autoEl = document.getElementById('sbAutoRefresh');
+            const refreshBtn = document.getElementById('sbRefreshBtn');
+            const updatedEl = document.getElementById('sbUpdated');
+
+            function escapeHtml(str) {
+                return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
+                    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+                });
+            }
+
+            function formatTimestamp() {
+                return new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+            }
+
+            function renderTeamRow(competitor, opponent, state) {
+                const team = competitor.team || {};
+                const abbr = team.abbreviation || team.shortDisplayName || 'TBD';
+                const rec = (competitor.records && competitor.records[0] && competitor.records[0].summary) || '';
+                const hasScore = state !== 'pre';
+                const myScore = parseInt(competitor.score, 10);
+                const oppScore = parseInt(opponent.score, 10);
+
+                let rowClass = 'sb-team-row';
+                if (hasScore && !isNaN(myScore) && !isNaN(oppScore)) {
+                    if (myScore > oppScore) rowClass += ' winner';
+                    else if (myScore < oppScore) rowClass += ' loser';
+                }
+
+                return (
+                    '<div class="' + rowClass + '">' +
+                        '<div class="sb-team-info">' +
+                            '<span class="sb-abbr">' + escapeHtml(abbr) + '</span>' +
+                            (rec ? '<span class="sb-record">' + escapeHtml(rec) + '</span>' : '') +
+                        '</div>' +
+                        '<span class="sb-score">' + (hasScore ? escapeHtml(competitor.score) : '–') + '</span>' +
+                    '</div>'
+                );
+            }
+
+            function renderGames(events) {
+                if (!events || events.length === 0) {
+                    boardEl.innerHTML = '<div class="sb-state">No games scheduled.</div>';
+                    return;
+                }
+
+                const cards = events.map(function (ev) {
+                    const comp = ev.competitions && ev.competitions[0];
+                    if (!comp || !comp.competitors || comp.competitors.length < 2) return '';
+
+                    const home = comp.competitors.find(function (c) { return c.homeAway === 'home'; }) || comp.competitors[0];
+                    const away = comp.competitors.find(function (c) { return c.homeAway === 'away'; }) || comp.competitors[1];
+                    const statusType = (comp.status && comp.status.type) || (ev.status && ev.status.type) || {};
+                    const state = statusType.state || 'pre';
+                    const detail = statusType.shortDetail || statusType.description || '';
+                    const isLive = state === 'in';
+
+                    return (
+                        '<article class="sb-card' + (isLive ? ' is-live' : '') + '">' +
+                            '<div class="sb-card-head">' +
+                                (isLive ? '<span class="sb-live-badge"><span class="sb-live-dot"></span>LIVE</span>' : '<span>' + escapeHtml(state === 'post' ? 'Final' : 'Upcoming') + '</span>') +
+                                '<span>' + escapeHtml(detail) + '</span>' +
+                            '</div>' +
+                            renderTeamRow(away, home, state) +
+                            renderTeamRow(home, away, state) +
+                        '</article>'
+                    );
+                }).join('');
+
+                boardEl.innerHTML = '<div class="sb-grid">' + cards + '</div>';
+            }
+
+            async function fetchScores(showLoading) {
+                if (showLoading) {
+                    boardEl.innerHTML = '<div class="sb-state">Loading ' + activeLeague.toUpperCase() + ' scores…</div>';
+                }
+                const url = ENDPOINTS[activeLeague];
+                try {
+                    const res = await fetch(url, { cache: 'no-store' });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const data = await res.json();
+                    renderGames(data.events || []);
+                    updatedEl.textContent = 'Updated: ' + formatTimestamp();
+                } catch (err) {
+                    boardEl.innerHTML = '<div class="sb-state error">Could not load ' + activeLeague.toUpperCase() + ' scores. Please try Refresh.</div>';
+                }
+            }
+
+            function scheduleAutoRefresh() {
+                clearInterval(timerId);
+                timerId = null;
+                if (autoEl.checked && !document.hidden) {
+                    timerId = setInterval(function () { fetchScores(false); }, REFRESH_MS);
+                }
+            }
+
+            tabsEl.addEventListener('click', function (e) {
+                const btn = e.target.closest('.sb-tab');
+                if (!btn) return;
+                const league = btn.dataset.league;
+                if (!league || league === activeLeague) return;
+
+                activeLeague = league;
+                Array.prototype.forEach.call(tabsEl.querySelectorAll('.sb-tab'), function (b) {
+                    const isActive = b === btn;
+                    b.classList.toggle('active', isActive);
+                    b.setAttribute('aria-selected', String(isActive));
+                });
+
+                fetchScores(true);
+                scheduleAutoRefresh();
+            });
+
+            refreshBtn.addEventListener('click', function () {
+                fetchScores(false);
+                scheduleAutoRefresh();
+            });
+
+            autoEl.addEventListener('change', scheduleAutoRefresh);
+            document.addEventListener('visibilitychange', scheduleAutoRefresh);
+
+            fetchScores(true);
+            scheduleAutoRefresh();
+        })();
+    </script>
+</body>
+
+</html>
